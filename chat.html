@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A23 PRO — Live Chat & AI Analyst</title>
+<style>
+  body{
+    margin:0;font-family:Inter,system-ui,sans-serif;
+    background:radial-gradient(circle at 85% 0%,#0c2536 0,#05090e 45%);
+    color:#eef7ff;padding:12px;padding-bottom:80px;
+  }
+  .card{
+    background:linear-gradient(180deg,#0d1722,#081018);
+    border:1px solid #166534;border-radius:15px;padding:12px;margin-bottom:10px;
+  }
+  .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .title{font-weight:900;color:#4ade80;font-size:15px}
+  .pill{padding:4px 8px;border-radius:8px;font-size:10px;font-weight:800;border:1px solid #14532d;background:#052e16;color:#4ade80}
+  #chatBox{height:58vh;overflow:auto;padding:8px;background:#060d14;border:1px solid #182736;border-radius:11px;margin-bottom:8px}
+  .msg{padding:8px 11px;border-radius:11px;margin-bottom:6px;max-width:88%;font-size:12px;line-height:1.45;word-break:break-word}
+  .msg.me{margin-left:auto;background:#075985;color:#e0f2fe}
+  .msg.ai{background:#0a1a14;border:1px solid #14532d;color:#dcfce7}
+  .row{display:flex;gap:6px}
+  input{
+    flex:1;background:#09131d;color:#fff;border:1px solid #182736;border-radius:9px;padding:9px;font-size:12px;outline:none;
+  }
+  button{
+    border:none;border-radius:9px;padding:9px 12px;font-weight:900;font-size:12px;cursor:pointer;
+    background:linear-gradient(135deg,#0284c7,#00e5ff);color:#02131c;
+  }
+  button.gold{background:linear-gradient(135deg,#b45309,#fbbf24);color:#1c1200}
+  .quick{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px}
+  .qbtn{
+    padding:6px 10px;border-radius:8px;font-size:10.5px;font-weight:800;
+    border:1px solid #182736;background:#09121b;color:#7dd3fc;white-space:nowrap;cursor:pointer;
+  }
+  .cfg{display:grid;gap:6px;margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="head">
+    <div class="title">💬 A23 Live Chat & Gemini AI</div>
+    <span class="pill" id="statusPill">Online</span>
+  </div>
+  <div class="quick">
+    <div class="qbtn" onclick="quickAsk('SRIDEVI ka best 4 ANK batao')">SRIDEVI 4 ANK</div>
+    <div class="qbtn" onclick="quickAsk('Kalyan Jodi support check karo')">KALYAN Jodi</div>
+    <div class="qbtn" onclick="quickAsk('Weekly Som-Rav drift check')">Weekly Drift</div>
+    <div class="qbtn" onclick="quickAsk('Panel CP/DP ka best formula')">Panel CP/DP</div>
+  </div>
+  <div id="chatBox"></div>
+  <div class="row">
+    <input id="chatInput" placeholder="Matka pattern / formula pucho..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button onclick="sendMsg()">Send</button>
+    <button class="gold" onclick="syncChat()">Sync</button>
+  </div>
+</div>
+
+<div class="card" style="border-color:#8a610e">
+  <div class="title" style="color:#fbbf24">⚙️ Gemini API Key (Optional Free)</div>
+  <div class="cfg">
+    <input id="geminiKey" type="password" placeholder="Gemini API Key (khali chhodo to Offline AI chalega)">
+    <div class="row">
+      <button style="flex:1" onclick="saveKey()">Save Key</button>
+      <button class="gold" style="flex:1" onclick="clearChat()">Clear Chat</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const RAW_BASE = 'https://raw.githubusercontent.com/sachin-a23/A23site/main/';
+const MEM = {};
+const safeGet = k => { try{ return localStorage.getItem(k); }catch(e){ return MEM[k]||null; } };
+const safeSet = (k,v) => { MEM[k]=v; try{ localStorage.setItem(k,v); }catch(e){} };
+
+let messages = [];
+let geminiKey = safeGet('a23_chat_gemini_key') || '';
+
+const $ = s => document.querySelector(s);
+
+function loadMsgs(){
+  try{ messages = JSON.parse(safeGet('a23_chat_msgs') || '[]'); }catch(e){ messages=[]; }
+  if(!messages.length){
+    messages.push({role:'ai', text:'Namaste Bhai! Main A23 PRO AI Analyst hoon. SRIDEVI / KALYAN / TIME BAZAR ka 1A/2A/3A/4A pattern pucho.'});
+  }
+  render();
+}
+function saveMsgs(){ safeSet('a23_chat_msgs', JSON.stringify(messages.slice(-40))); }
+function render(){
+  const box = $('#chatBox');
+  box.innerHTML = messages.map(m=>`<div class="msg ${m.role==='me'?'me':'ai'}">${m.text}</div>`).join('');
+  box.scrollTop = box.scrollHeight;
+}
+function saveKey(){
+  geminiKey = $('#geminiKey').value.trim();
+  safeSet('a23_chat_gemini_key', geminiKey);
+  alert('Gemini Key saved locally');
+}
+function clearChat(){
+  messages = [{role:'ai', text:'Chat cleared. Pucho kuch bhi!'}];
+  saveMsgs(); render();
+}
+function quickAsk(q){
+  $('#chatInput').value = q;
+  sendMsg();
+}
+
+async function sendMsg(){
+  const inp = $('#chatInput');
+  const txt = inp.value.trim();
+  if(!txt) return;
+  inp.value = '';
+  messages.push({role:'me', text:txt});
+  saveMsgs(); render();
+
+  const reply = await askAI(txt);
+  messages.push({role:'ai', text:reply});
+  saveMsgs(); render();
+}
+
+async function fetchContext(){
+  try{
+    const res = await fetch(RAW_BASE + 'formulas.json?t=' + Date.now());
+    if(!res.ok) throw 0;
+    const j = await res.json();
+    const mkts = Object.keys(j.markets||{}).slice(0,6);
+    return `Locked markets: ${mkts.join(', ')}`;
+  }catch(e){ return 'Context: A23 PRO standard 8-family Matka engine'; }
+}
+
+async function askAI(prompt){
+  const ctx = await fetchContext();
+  if(geminiKey){
+    try{
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${geminiKey}`, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ contents:[{ parts:[{ text:`You are A23 PRO Satta Matka mathematical analyst. ${ctx}. User asks: ${prompt}. Reply short in Hinglish focusing on + - × ÷, PannaRatio, Jodi support, Weekly Som-Rav pattern, Panel CP/DP, and MaxFail<=3 rules.` }] }] })
+      });
+      const j = await res.json();
+      const out = j?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if(out) return out;
+    }catch(e){}
+  }
+  // Smart Offline Analyst Reply
+  const p = prompt.toLowerCase();
+  if(p.includes('4 ank') || p.includes('otc')){
+    return `[A23 AI] 4 ANK OTC ke liye PannaRatio (OP×a + CP×b)/div + cut aur Linear Sum/Gap/Diff formulas best hain. MaxFail ≤ 2D aur Train→Test 70%+ wale formula ko Dual-Active lock karo.`;
+  }
+  if(p.includes('jodi')){
+    return `[A23 AI] Jodi support ke liye 2 ANK section use karo. Best 2 formulas Dual-Active karne par 4 Jodi combo bante hain aur same-weekday repeat support se hit rate improve hota hai.`;
+  }
+  if(p.includes('weekly') || p.includes('drift')){
+    return `[A23 AI] Weekly (Som-Rav) me har 7-din block ka pass count dekho. Agar first-half vs second-half rate gap 18% se zyada ho to mode-change drift ho raha hai — formula re-scan kar lo.`;
+  }
+  if(p.includes('panel') || p.includes('cp')){
+    return `[A23 AI] Panel (3 ANK) ke liye CP/DP Triple Panna sums use hote hain. Open/Close panel corners (O1×a + C3×b) wale formulas sabse stable rehte hain.`;
+  }
+  return `[A23 AI Offline] ${ctx}. Aap ${prompt} ke liye AI Brain me 30/60/90/All window check karke MaxFail ≤ 2D wala formula lock karo.`;
+}
+
+async function syncChat(){
+  try{
+    const res = await fetch(RAW_BASE + 'chat.json?t=' + Date.now());
+    if(!res.ok) throw 0;
+    const j = await res.json();
+    if(Array.isArray(j.messages)){
+      messages = j.messages;
+      saveMsgs(); render();
+      alert('Chat synced from GitHub');
+    }
+  }catch(e){ alert('chat.json GitHub par nahi mila'); }
+}
+
+$('#geminiKey').value = geminiKey;
+loadMsgs();
+</script>
+</body>
+</html>
