@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A23 PRO App Shell</title>
+<style>
+  body{
+    margin:0;font-family:Inter,system-ui,sans-serif;
+    background:radial-gradient(circle at 85% 0%,#0c2536 0,#05090e 45%);
+    color:#eef7ff;padding:14px;padding-bottom:40px;
+  }
+  .hdr{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 12px;border:1.5px solid #d4a017;border-radius:14px;
+    background:#0a121b;margin-bottom:12px;
+  }
+  .brand{color:#fbbf24;font-weight:900;font-size:16px}
+  .pill{padding:4px 9px;border-radius:999px;font-size:10px;font-weight:800;border:1px solid #14532d;background:#052e16;color:#4ade80}
+  .card{
+    background:linear-gradient(180deg,#0d1722,#081018);
+    border:1px solid #182736;border-radius:15px;padding:13px;margin-bottom:11px;
+  }
+  .gold{border-color:#8a610e}
+  .green{border-color:#166534}
+  .cyan{border-color:#0e7490}
+  .btn{
+    display:block;width:100%;text-align:center;text-decoration:none;
+    padding:12px;border-radius:12px;font-weight:900;font-size:13px;margin-bottom:8px;cursor:pointer;
+  }
+  .btn-primary{background:linear-gradient(135deg,#0284c7,#00e5ff);color:#02131c}
+  .btn-gold{background:linear-gradient(135deg,#b45309,#fbbf24);color:#1c1200}
+  .btn-green{background:linear-gradient(135deg,#15803d,#22c55e);color:#021a0b}
+  .btn-ghost{background:#0a141f;color:#cbd5e1;border:1px solid #182736}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .muted{color:#7b92ab;font-size:11px;line-height:1.65}
+  .title{font-weight:900;font-size:14.5px;margin-bottom:6px;color:#38bdf8}
+  iframe{
+    width:100%;height:70vh;border:1px solid #182736;border-radius:12px;background:#05090e;
+  }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="brand">🧭 A23 PRO APP</div>
+  <span class="pill" id="netPill">✔ Online</span>
+</div>
+
+<div class="card gold">
+  <div class="title" style="color:#fbbf24">🚀 Launch Modules (GitHub Pages Linked)</div>
+  <div class="muted" style="margin-bottom:8px">
+    Website aur Chat alag-alag GitHub Pages se direct load hote hain, isliye App fast rehta hai aur koi extra load nahi padta.
+  </div>
+  <a class="btn btn-primary" href="https://sachin-a23.github.io/A23site/index.html" target="_blank">🌐 Open Main Website (AI Brain & Lab)</a>
+  <a class="btn btn-green" href="https://sachin-a23.github.io/A23site/chat.html" target="_blank">💬 Open Live Chat & Gemini AI</a>
+  <div class="row">
+    <a class="btn btn-gold" href="https://github.com/sachin-a23/A23site" target="_blank">📂 GitHub Repo</a>
+    <button class="btn btn-ghost" onclick="toggleFrame()">📱 In-App View</button>
+  </div>
+</div>
+
+<div class="card cyan" id="frameBox" style="display:none">
+  <div class="title">📱 In-App Browser (GitHub Page)</div>
+  <div class="row" style="margin-bottom:7px">
+    <button class="btn btn-primary" style="padding:8px" onclick="loadFrame('index.html')">Main Website</button>
+    <button class="btn btn-green" style="padding:8px" onclick="loadFrame('chat.html')">Live Chat</button>
+  </div>
+  <iframe id="appFrame" src="https://sachin-a23.github.io/A23site/index.html"></iframe>
+</div>
+
+<div class="card">
+  <div class="title">📱 App Info & Developer</div>
+  <div class="muted">
+    • <b>App Name:</b> A23 PRO Smart Matka AI<br>
+    • <b>Version:</b> 8.0 Modular (Website + Chat + App Shell)<br>
+    • <b>Website:</b> sachin-a23.github.io/A23site<br>
+    • <b>Developer:</b> Sachin (A23 Tech)<br>
+    • <b>Mode:</b> Online / Offline WebView Ready
+  </div>
+</div>
+
+<div class="card green">
+  <div class="title" style="color:#4ade80">🔐 Security & Legal Information</div>
+  <div class="muted">
+    • App kisi bhi personal data ko bina permission ke collect nahi karta.<br>
+    • GitHub Token / Gemini Key sirf device ke local browser storage me rehte hain.<br>
+    • Satta Matka numbers probabilistic hote hain; ye software sirf historical mathematical backtesting, charts aur pattern analysis ke liye educational tool hai. 100% pass guarantee nahi hoti.<br>
+    • 18+ Disclaimer: Kisi bhi financial risk ke liye user khud zimmedar hai.
+  </div>
+</div>
+
+<script>
+function toggleFrame(){
+  const b = document.getElementById('frameBox');
+  b.style.display = b.style.display === 'none' ? 'block' : 'none';
+}
+function loadFrame(page){
+  document.getElementById('appFrame').src = 'https://sachin-a23.github.io/A23site/' + page;
+}
+function updateNet(){
+  const p = document.getElementById('netPill');
+  p.textContent = navigator.onLine ? '✔ Online' : '⚠️ Offline';
+}
+window.addEventListener('online', updateNet);
+window.addEventListener('offline', updateNet);
+updateNet();
+</script>
+</body>
+</html>
