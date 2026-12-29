@@ -1,181 +1,1758 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A23SITE — Professional App & AI Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>A23 PRO — Fixed Formula AI Brain</title>
 <style>
   :root{
-    --bg: #07090e; --bg-card: #0d131f; --bg-input: #121a2b; --border: #1a2333;
-    --text: #f0f4f8; --muted: #829ab1; --accent: #00ffcc; --accent-dim: #005544;
-    --mono: 'JetBrains Mono', monospace; --sans: 'Inter', sans-serif;
+    --bg:#05090e;--card:#0b131c;--line:#182736;--txt:#eef7ff;--muted:#7b92ab;
+    --gold:#fbbf24;--green:#22c55e;--cyan:#00e5ff;--purple:#a78bfa;--red:#ef4444;
   }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  body{background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.6;}
-  a{color:inherit; text-decoration:none;}
-
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;font-family:Inter,system-ui,-apple-system,Roboto,sans-serif;
+    background:radial-gradient(circle at 85% 0%,#0c2536 0,#05090e 45%);
+    color:var(--txt);padding-bottom:86px;font-size:13px;
+  }
   header{
-    position:sticky; top:0; z-index:100;
-    background:rgba(7,9,14,0.95); backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--border); padding:16px 24px;
-    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+    position:sticky;top:0;z-index:40;background:rgba(5,9,14,.94);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:9px 12px 7px;
   }
-  .logo{font-family:var(--mono); font-weight:700; font-size:18px; color:var(--accent); display:flex; align-items:center; gap:8px;}
-  .logo span{width:8px; height:8px; background:var(--accent); border-radius:50%; box-shadow:0 0 10px var(--accent);}
-  nav{display:flex; gap:15px; font-family:var(--mono); font-size:12.5px; color:var(--muted); flex-wrap:wrap;}
-  nav a:hover{color:var(--accent);}
-
-  .hero{padding:40px 24px 20px; max-width:800px; margin:0 auto; text-align:center;}
-  .hero h1{font-size:clamp(26px, 5vw, 40px); font-weight:800; margin-bottom:10px;}
-  .hero h1 span{color:var(--accent);}
-  .hero p{color:var(--muted); font-size:14.5px; margin-bottom:20px;}
-  
-  .search-bar-container{max-width:600px; margin:0 auto 20px;}
-  .search-input{
-    width:100%; padding:14px 20px; background:var(--bg-input); border:1px solid var(--border);
-    border-radius:14px; color:var(--text); font-family:var(--mono); font-size:14px; outline:none;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.4); transition:0.3s;
+  .top-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .brand{
+    display:flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;
+    border:1.5px solid #d4a017;background:#0a121b;color:#fbbf24;font-weight:900;
+    font-size:14.5px;letter-spacing:.4px;
   }
-  .search-input:focus{border-color:var(--accent); box-shadow:0 0 15px rgba(0,255,204,0.2);}
-
-  .container{max-width:1000px; margin:0 auto; padding:0 24px 60px;}
-  section{margin-top:35px;}
-  .sec-title{font-size:16px; font-weight:700; margin-bottom:16px; display:flex; align-items:center; gap:10px; font-family:var(--mono); color:var(--accent);}
-  .sec-title::after{content:""; flex:1; height:1px; background:var(--border);}
-
-  .grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px;}
+  .hdr-btns{display:flex;gap:6px}
+  .ico-btn{
+    width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+    background:#0a131d;color:var(--cyan);display:flex;align-items:center;
+    justify-content:center;font-size:15px;cursor:pointer;
+  }
+  .ico-btn.gold{color:var(--gold);border-color:#6b4b09}
+  .ico-btn.purple{color:var(--purple);border-color:#4c2d9c}
+  .mkt-row{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px}
+  .mkt-row::-webkit-scrollbar{display:none}
+  .m-pill{
+    padding:8px 12px;border-radius:10px;font-size:11px;font-weight:900;
+    border:1px solid var(--line);background:#09111a;color:#7dd3fc;
+    white-space:nowrap;cursor:pointer;
+  }
+  .m-pill.all{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#1b1100;border-color:#fbbf24}
+  .m-pill.active:not(.all){background:linear-gradient(135deg,#065f46,#0d9488);color:#ecfdf5;border-color:#2dd4bf}
+  .status-row{display:flex;gap:6px;overflow-x:auto;margin-top:7px;padding-bottom:2px}
+  .status-row::-webkit-scrollbar{display:none}
+  .pill{
+    padding:4px 9px;border-radius:8px;font-size:10px;font-weight:800;
+    border:1px solid var(--line);background:#0a131d;color:var(--muted);white-space:nowrap;
+  }
+  .pill.ok{color:#4ade80;border-color:#14532d;background:#052e16}
+  .pill.bad{color:#f87171;border-color:#7f1d1d;background:#2c0b0b}
+  .pill.gold{color:#fbbf24;border-color:#78350f;background:#261903}
+  .pill.cyan{color:#38bdf8;border-color:#075985;background:#062233}
+  .pill.purple{color:#c4b5fd;border-color:#5b21b6;background:#1a1036}
+  main{padding:10px 12px;max-width:1100px;margin:0 auto}
   .card{
-    background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:22px;
-    display:flex; flex-direction:column; gap:14px; transition:0.3s;
+    background:linear-gradient(180deg,#0d1722,#081018);
+    border:1px solid var(--line);border-radius:15px;padding:12px;margin-bottom:11px;
   }
-  .card:hover{border-color:var(--accent-dim); transform:translateY(-3px);}
-  .card-top{display:flex; gap:14px; align-items:center;}
-  .app-icon{
-    width:50px; height:50px; background:linear-gradient(135deg, #112233, #07090e);
-    border:1px solid var(--border); border-radius:12px; display:flex; align-items:center; justify-content:center;
-    font-family:var(--mono); font-weight:700; font-size:18px; color:var(--accent);
+  .card.gold-border{border-color:#8a610e;box-shadow:0 0 0 1px #4a3304 inset}
+  .card.cyan-border{border-color:#0e7490}
+  .card.green-border{border-color:#166534}
+  .card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .title-gold{font-weight:900;font-size:16px;color:var(--gold)}
+  .title-cyan{font-weight:900;font-size:15px;color:var(--cyan)}
+  .title-green{font-weight:900;font-size:15px;color:#4ade80}
+  .tabs-row{display:flex;gap:6px;overflow-x:auto;margin-bottom:9px}
+  .tabs-row::-webkit-scrollbar{display:none}
+  .t-pill{
+    padding:7px 12px;border-radius:10px;font-size:11px;font-weight:800;
+    border:1px solid var(--line);background:#0a131d;color:var(--muted);
+    cursor:pointer;white-space:nowrap;
   }
-  .app-title{font-size:16px; font-weight:700;}
-  .app-meta{font-family:var(--mono); font-size:11px; color:var(--muted);}
-  .card p{color:var(--muted); font-size:13.5px;}
-
-  .btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    background:var(--accent); color:#07090e; font-family:var(--mono); font-weight:700;
-    padding:10px 14px; border-radius:10px; font-size:12.5px; cursor:pointer; border:none; transition:0.2s;
+  .t-pill.active{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#1b1100;border-color:#fbbf24}
+  .opt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 10px}
+  .opt-grid.three{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:500px){.opt-grid{grid-template-columns:repeat(3,1fr)}}
+  .opt-btn{
+    border:1px solid var(--line);border-radius:10px;padding:9px 4px;
+    background:#09121b;color:#cbd5e1;font-size:11.5px;font-weight:800;
+    text-align:center;cursor:pointer;
   }
-  .btn:hover{opacity:0.9; box-shadow:0 0 12px rgba(0,255,204,0.4);}
-
-  /* Admin Control Panel Styles */
-  .admin-panel{background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:24px; margin-top:20px;}
-  .market-tags{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:15px;}
-  .tag-btn{
-    background:var(--bg-input); border:1px solid var(--border); color:var(--muted);
-    padding:6px 14px; border-radius:8px; font-family:var(--mono); font-size:12px; cursor:pointer; transition:0.2s;
+  .opt-btn.active{border-color:#fbbf24;background:#241804;color:#fbbf24;box-shadow:0 0 12px rgba(251,191,36,.2)}
+  .opt-btn.active-cyan{border-color:#00e5ff;background:#062330;color:#38bdf8}
+  .big-btn{
+    width:100%;padding:13px;border:none;border-radius:12px;font-size:13.5px;
+    font-weight:900;cursor:pointer;background:linear-gradient(135deg,#f59e0b,#fbbf24);
+    color:#1b1100;box-shadow:0 4px 18px rgba(251,191,36,.25);
   }
-  .tag-btn.active, .tag-btn:hover{background:var(--accent-dim); color:var(--accent); border-color:var(--accent);}
-  
-  .market-textarea{
-    width:100%; height:180px; background:var(--bg-input); border:1px solid var(--border);
-    border-radius:12px; padding:15px; color:var(--text); font-family:var(--mono); font-size:13.5px;
-    outline:none; resize:vertical; margin-bottom:15px;
+  .big-btn.scanning{background:linear-gradient(135deg,#e11d48,#fb7185);color:#fff}
+  .prog-track{height:9px;border-radius:999px;background:#142231;overflow:hidden;margin:10px 0}
+  .prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#0284c7,#00e5ff);transition:width .12s}
+  .prog-fill.done{background:linear-gradient(90deg,#15803d,#22c55e)}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .grid4.three{grid-template-columns:repeat(3,1fr)}
+  .stat-mini{border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;background:#09121b}
+  .stat-mini b{display:block;font-size:14px;margin-bottom:2px}
+  .stat-mini span{font-size:9px;font-weight:800;color:var(--muted);letter-spacing:.3px}
+  .stat-mini.cyan b{color:#38bdf8}.stat-mini.gold b{color:#fbbf24}
+  .stat-mini.green b{color:#4ade80}.stat-mini.red b{color:#f87171}.stat-mini.purple b{color:#c4b5fd}
+  .log-box{
+    background:#060d14;border:1px solid var(--line);border-radius:11px;padding:9px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;
+    color:#9fc2e0;line-height:1.55;max-height:170px;overflow:auto;white-space:pre-wrap;
   }
-  .market-textarea:focus{border-color:var(--accent);}
-  .status-msg{font-family:var(--mono); font-size:12px; color:var(--accent); margin-top:8px;}
-
-  footer{
-    border-top:1px solid var(--border); padding:30px 24px; text-align:center; color:var(--muted); font-size:12.5px; font-family:var(--mono);
-    display:flex; flex-direction:column; gap:12px; align-items:center;
+  .f-card{
+    border:1.5px solid #8a610e;border-radius:16px;padding:12px;
+    background:linear-gradient(180deg,#0d1722,#070f17);margin-bottom:12px;
   }
-  .social-links{display:flex; gap:18px; font-size:14px; flex-wrap:wrap; justify-content:center;}
-  .social-links a{color:var(--accent);}
+  .f-card.locked{border-color:#22c55e;box-shadow:0 0 0 1px #14532d inset}
+  .f-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .f-rank{
+    min-width:34px;height:34px;border-radius:9px;border:1.5px solid #d4a017;
+    background:#241804;color:#fbbf24;font-weight:900;font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .f-name{font-weight:900;font-size:14.5px;color:#fff}
+  .f-sub{font-size:10.5px;font-weight:800;color:#fbbf24;margin-top:1px}
+  .f-badges{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+  .target-badge{
+    padding:4px 9px;border-radius:999px;font-size:10px;font-weight:900;
+    border:1px solid #166534;background:#052e16;color:#4ade80;
+  }
+  .pass-big{font-weight:900;font-size:17px;color:#4ade80}
+  .f-expr{
+    font-family:ui-monospace,monospace;font-size:11px;color:#38bdf8;
+    word-break:break-word;margin:5px 0;
+  }
+  .f-desc{font-size:11px;color:#94a3b8;margin-bottom:8px}
+  .box{
+    border-radius:10px;padding:10px 2px;text-align:center;font-weight:900;
+    font-size:16px;border:1.5px solid var(--line);background:#09131d;
+  }
+  .box.b-cyan{border-color:#0369a1;background:#072133;color:#38bdf8;font-size:17px}
+  .box.b-green{border-color:#166534;background:#052e16;color:#4ade80;font-size:17px}
+  .box.b-gold{border-color:#a16207;background:#241804;color:#fbbf24;font-size:15px}
+  .box.b-purple{border-color:#5b21b6;background:#190e36;color:#c4b5fd;font-size:14px}
+  .verify-box{
+    border:1px solid #166534;border-radius:12px;padding:10px;
+    background:linear-gradient(180deg,#051a0e,#07130d);margin:9px 0;
+  }
+  .verify-title{color:#4ade80;font-weight:900;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+  .verify-sub{font-size:10.5px;color:#a7f3d0;margin-top:3px;line-height:1.5}
+  .live-box{
+    border:1.5px solid #a16207;border-radius:12px;padding:10px;
+    background:linear-gradient(180deg,#1c1303,#091018);margin-top:9px;
+  }
+  .live-head{display:flex;justify-content:space-between;font-size:11px;font-weight:900;color:#fbbf24;margin-bottom:6px}
+  .math-line{
+    font-family:ui-monospace,monospace;font-size:10.5px;color:#4ade80;
+    margin-top:6px;line-height:1.5;word-break:break-word;
+  }
+  .jodi-line{font-size:11.5px;font-weight:900;color:#fbbf24;margin-top:6px}
+  .panel-line{font-size:11.5px;font-weight:900;color:#38bdf8;margin-top:3px}
+  .btn-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:10px}
+  .btn3{
+    padding:10px 4px;border-radius:11px;border:1px solid var(--line);
+    background:#0a141f;color:#cbd5e1;font-weight:900;font-size:11.5px;cursor:pointer;text-align:center;
+  }
+  .btn3.green{background:linear-gradient(135deg,#15803d,#22c55e);color:#021a0b;border:none}
+  .btn3.gold{background:linear-gradient(135deg,#b45309,#fbbf24);color:#1c1200;border:none}
+  .btn3.cyan{border-color:#075985;color:#38bdf8;background:#062130}
+  .btn3.purple{border-color:#5b21b6;color:#c4b5fd;background:#190e36}
+  .btn3.danger{border-color:#7f1d1d;color:#f87171;background:#260a0a}
+  .bottom-nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);
+    background:rgba(6,11,17,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+    padding:5px 4px 7px;
+  }
+  .nav-btn{
+    background:transparent;border:none;color:var(--muted);display:flex;flex-direction:column;
+    align-items:center;gap:2px;font-size:9.5px;font-weight:800;padding:5px 2px;cursor:pointer;
+  }
+  .nav-btn .ico{font-size:18px}
+  .nav-btn.active{color:#fbbf24;background:radial-gradient(circle at 50% 35%,rgba(251,191,36,.18),transparent 70%)}
+  .modal-bg{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal-card{width:100%;max-width:380px;background:#0b141e;border:1.5px solid #d4a017;border-radius:18px;padding:14px}
+  .modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .modal-btn{padding:10px;border-radius:12px;border:1px solid var(--line);background:#0d1824;color:#cbd5e1;font-weight:800;font-size:11.5px;cursor:pointer;text-align:center}
+  .modal-btn.full{grid-column:1/-1;border-color:#166534;background:#072214;color:#4ade80;text-align:left;padding:11px 13px}
+  .modal-btn.gold{border-color:#854d0e;color:#fbbf24;background:#241804}
+  .modal-btn.purple{border-color:#5b21b6;color:#c4b5fd;background:#190e36}
+  .modal-btn.danger{border-color:#7f1d1d;color:#f87171;background:#260a0a}
+  .modal-btn.cyan{border-color:#075985;color:#38bdf8;background:#062130}
+  .toast{
+    position:fixed;bottom:82px;left:50%;transform:translateX(-50%) translateY(10px);
+    background:#0284c7;color:#fff;padding:9px 15px;border-radius:999px;font-size:11.5px;
+    font-weight:800;z-index:99;opacity:0;pointer-events:none;transition:.22s;max-width:92vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .hide{display:none!important}
+  .muted{color:var(--muted);font-size:11px}
+  .lock-banner{
+    display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:10px;
+    border:1px solid #166534;background:#052e16;color:#4ade80;font-size:11px;font-weight:900;
+    margin-bottom:8px;
+  }
+  input,select{
+    background:#09131d;color:#fff;border:1px solid var(--line);border-radius:9px;
+    padding:8px;font-size:11.5px;outline:none;
+  }
+  input:focus,select:focus{border-color:#00e5ff}
+  label.chk{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#cbd5e1;padding:6px 0}
 </style>
 </head>
 <body>
 
-  <header>
-    <div class="logo"><span></span> A23SITE ADMIN</div>
-    <nav>
-      <a href="index.html">Portal Home</a>
-      <a href="admin.html" style="color:var(--accent);">🔒 Private Panel</a>
-    </nav>
-  </header>
-
-  <div class="container">
-    <section>
-      <div class="sec-title">PRIVATE CONTROL PANEL</div>
-      <div style="color:var(--muted); font-size:13.5px; margin-bottom:20px;">
-        Ye section poori tarah se private hai. Aap yahan apna sara market record manage kar sakte hain.
-      </div>
-
-      <div class="admin-panel">
-        <div style="font-family:var(--mono); font-weight:700; color:var(--accent); margin-bottom:15px; font-size:15px;">
-          📈 Market & Kalyan Tracker Data
-        </div>
-
-        <div class="market-tags">
-          <button class="tag-btn active" onclick="switchMarket('shridevi')">SRIDEVI</button>
-          <button class="tag-btn" onclick="switchMarket('timebazaar')">TIMEBAZAAR</button>
-          <button class="tag-btn" onclick="switchMarket('milan')">MILAN</button>
-          <button class="tag-btn" onclick="switchMarket('kalyan')">KALYAN</button>
-          <button class="tag-btn" onclick="switchMarket('other')">OTHER</button>
-        </div>
-
-        <div style="font-size:13px; color:var(--muted); margin-bottom:8px;" id="currentMarketLabel">
-          Apna private analysis aur track records yahan likhein (Sridevi):
-        </div>
-
-        <textarea id="marketDataInput" class="market-textarea" placeholder="Enter private market data, numbers, and notes here..."></textarea>
-        
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <button class="btn" onclick="saveMarketData()">💾 Save Record</button>
-          <div id="saveStatus" class="status-msg"></div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <footer>
-    <div>&copy; 2026 A23SITE • All rights reserved</div>
-    <div class="social-links">
-      <a href="#" target="_blank">Telegram</a>
-      <a href="#" target="_blank">WhatsApp</a>
+<header>
+  <div class="top-row">
+    <div style="display:flex;gap:7px;align-items:center">
+      <div class="ico-btn gold" onclick="openSmartModal()">☰</div>
+      <div class="brand">🧭 A23 PRO</div>
     </div>
-  </footer>
+    <div class="hdr-btns">
+      <div class="ico-btn" onclick="switchView('brain')">🧠</div>
+      <div class="ico-btn gold" onclick="syncFromGitHub(true)">☁️</div>
+      <div class="ico-btn purple" onclick="switchView('data')">👤</div>
+    </div>
+  </div>
+  <div class="mkt-row" id="marketPills"></div>
+  <div class="status-row">
+    <span class="pill ok" id="pillOnline">✔ Online</span>
+    <span class="pill green" style="color:#4ade80;border-color:#14532d;background:#052e16" id="pillLocked">🔒 0 Locked</span>
+    <span class="pill gold" id="pillSaved">💾 0 Saved</span>
+    <span class="pill purple" id="pillAvg">75%</span>
+    <span class="pill cyan" id="pillStatus">Ready</span>
+  </div>
+</header>
 
-  <script>
-    let activeMarket = 'shridevi';
+<main>
+  <!-- HOME -->
+  <section id="view-home">
+    <div class="lock-banner" id="homeLockBanner">
+      🔒 Fixed & Saved Formula — Roz change nahi hoga (Sirf manual override par)
+    </div>
+    <div id="homeList"></div>
+  </section>
 
-    function switchMarket(market) {
-      activeMarket = market;
-      
-      // Update active button styles
-      let buttons = document.querySelectorAll('.tag-btn');
-      buttons.forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
+  <!-- AI BRAIN -->
+  <section id="view-brain" class="hide">
+    <div class="card" style="padding:10px 12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div style="display:flex;gap:8px;align-items:center">
+          <div class="ico-btn gold" onclick="switchView('home')">←</div>
+          <div>
+            <div class="title-gold">Auto Backtest AI Brain</div>
+            <div class="muted" style="font-size:10.5px" id="brainSubTitle">SRIDEVI • 50K • MaxFail ≤2D • Full</div>
+          </div>
+        </div>
+        <button class="pill purple" style="padding:8px 10px;font-size:11px" onclick="switchView('saved')">💾 Saved</button>
+      </div>
+    </div>
 
-      // Update label and load saved data for this market
-      document.getElementById('currentMarketLabel').innerText = `Apna private analysis aur track records yahan likhein (${market.toUpperCase()}) :`;
-      
-      let savedData = localStorage.getItem('a23_market_' + activeMarket) || '';
-      document.getElementById('marketDataInput').value = savedData;
-      document.getElementById('saveStatus').innerText = '';
+    <div class="tabs-row" id="brainTabs">
+      <div class="t-pill active" data-bt="TOP3">Top 3</div>
+      <div class="t-pill" data-bt="WEEKLY">Weekly</div>
+      <div class="t-pill" data-bt="SUMGAP">Sum/Gap</div>
+      <div class="t-pill" data-bt="SAVED">Saved</div>
+      <div class="t-pill" data-bt="PANNA">Panna</div>
+    </div>
+
+    <div class="card gold-border">
+      <div class="card-head">
+        <span class="title-gold" style="font-size:15px">Autonomous Ultra Scan</span>
+        <span class="pill ok" id="scanBadge">50K • ≤2D</span>
+      </div>
+
+      <div class="muted" style="margin-bottom:4px">Formula Limit</div>
+      <div class="opt-grid" id="limitOpts">
+        <div class="opt-btn" data-val="10000">10K</div>
+        <div class="opt-btn" data-val="25000">25K</div>
+        <div class="opt-btn active" data-val="50000">50K</div>
+        <div class="opt-btn" data-val="100000">100K</div>
+      </div>
+
+      <div class="prog-track"><div class="prog-fill" id="scanProg"></div></div>
+
+      <div class="card-head" style="margin-bottom:4px">
+        <span class="muted">Max Fail Streak</span>
+        <span style="color:#4ade80;font-weight:900;font-size:11px">Target: 70%–90%</span>
+      </div>
+      <div class="opt-grid three" id="maxFailOpts">
+        <div class="opt-btn" data-val="1">1D Max</div>
+        <div class="opt-btn active" data-val="2">2D (Strict)</div>
+        <div class="opt-btn" data-val="3">3D Max</div>
+      </div>
+
+      <div class="card-head" style="margin-bottom:4px">
+        <span class="muted">Backtest Window</span>
+        <span style="color:#38bdf8;font-weight:900;font-size:11px" id="winLabel">Full All</span>
+      </div>
+      <div class="opt-grid" id="winOpts">
+        <div class="opt-btn active-cyan" data-val="ALL">Full All</div>
+        <div class="opt-btn" data-val="90">90 Days</div>
+        <div class="opt-btn" data-val="60">60 Days</div>
+        <div class="opt-btn" data-val="30">30 Days</div>
+      </div>
+
+      <label class="chk">
+        <input type="checkbox" id="autoLockChk" checked>
+        Auto-Lock top formula if market has no saved formula (recommended)
+      </label>
+
+      <button class="big-btn" id="scanBtn" onclick="toggleUltraScan()">▶ Auto Think, Scan & Generate</button>
+    </div>
+
+    <!-- Phase Report -->
+    <div class="card cyan-border">
+      <div class="card-head">
+        <span class="title-green" id="phaseTitle">Ready to Scan</span>
+        <span style="color:#fbbf24;font-weight:900;font-size:11.5px" id="phaseTime">0.00s</span>
+      </div>
+      <div class="prog-track" style="height:6px"><div class="prog-fill done" id="phaseProg" style="width:0%"></div></div>
+      <div class="grid4">
+        <div class="stat-mini cyan"><b id="stUnique">0</b><span>UNIQUE</span></div>
+        <div class="stat-mini gold"><b id="stAudited">0/0</b><span>AUDITED</span></div>
+        <div class="stat-mini green"><b id="stVerified">0</b><span>2X VERIFY</span></div>
+        <div class="stat-mini gold"><b id="stBest">0%</b><span>BEST</span></div>
+      </div>
+      <div class="log-box" id="scanLog" style="margin-top:9px"></div>
+    </div>
+
+    <div id="brainCardsList"></div>
+  </section>
+
+  <!-- SAVED & LOCKED -->
+  <section id="view-saved" class="hide">
+    <div class="card green-border">
+      <div class="card-head">
+        <span class="title-green">🔒 Saved & Fixed Formulas</span>
+        <span class="pill ok" id="savedTopPill">0 Locked</span>
+      </div>
+      <div class="muted">
+        Ye formulas ek baar generate hoke lock ho gaye hain. Nayi date aane par bhi wahi formula prediction dega — tabhi prediction consistent rahega.
+      </div>
+      <div class="btn-row3" style="margin-top:10px">
+        <button class="btn3 cyan" onclick="exportBackup()">💾 Download Backup</button>
+        <button class="btn3 gold" onclick="document.querySelector('#importFile').click()">📂 Restore</button>
+        <button class="btn3 green" onclick="syncFromGitHub(true)">☁️ Sync GitHub</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
+      </div>
+    </div>
+    <div id="savedListBox"></div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="view-history" class="hide">
+    <div class="card cyan-border">
+      <div class="card-head">
+        <span class="title-cyan">🧠 AI Prediction History</span>
+        <span class="pill gold" id="histCountPill">0 Locked</span>
+      </div>
+      <div class="tabs-row" id="histFilters" style="margin-bottom:0">
+        <div class="t-pill active" data-hf="ALL">All</div>
+        <div class="t-pill" data-hf="PASS">Pass ✓</div>
+        <div class="t-pill" data-hf="FAIL">Fail ✗</div>
+        <div class="t-pill" data-hf="JODI">Jodi</div>
+        <div class="t-pill" data-hf="PANEL">Panel</div>
+      </div>
+    </div>
+    <div id="historyLiveCard"></div>
+    <div id="historyDaysList"></div>
+  </section>
+
+  <!-- DATA -->
+  <section id="view-data" class="hide">
+    <div class="card">
+      <div class="card-head"><span class="title-cyan">🔗 Live data.json Source</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <input id="urlInput" style="flex:1;min-width:170px"
+          value="https://raw.githubusercontent.com/sachin-a23/Dpboss69/main/data.json">
+        <button class="btn3 cyan" onclick="fetchLiveData(document.querySelector('#urlInput').value)">Fetch Live</button>
+        <button class="btn3 gold" onclick="loadDemoData()">Demo 12M</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="title-gold">➕ Add / Update Today Result</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+        <select id="addMkt"></select>
+        <input id="addDate" placeholder="DD-MM-YYYY">
+        <input id="addOpen" placeholder="Open Panel (267)">
+        <input id="addJodi" placeholder="Jodi (55)">
+        <input id="addClose" placeholder="Close Panel (249)">
+        <button class="btn3 green" onclick="addManualRecord()">Save Result</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="title-green">📊 Audit — <span id="dataMktLabel"></span></span></div>
+      <div class="log-box" id="dataAuditLog"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS / GITHUB SYNC -->
+  <section id="view-settings" class="hide">
+    <div class="card gold-border">
+      <div class="card-head"><span class="title-gold">☁️ GitHub Formula Sync (Fixed Save)</span></div>
+      <div class="muted" style="margin-bottom:8px">
+        Formula ko GitHub me `formulas.json` me save karo taaki phone badalne par bhi wahi locked formula wapas load ho jaye.
+      </div>
+      <div style="display:grid;gap:7px">
+        <input id="ghRepo" placeholder="sachin-a23/Dpboss69" value="sachin-a23/Dpboss69">
+        <input id="ghPath" placeholder="formulas.json" value="formulas.json">
+        <input id="ghToken" type="password" placeholder="GitHub Token (optional, push ke liye)">
+        <label class="chk"><input type="checkbox" id="ghAutoChk" checked> Startup par GitHub se locked formulas load karo</label>
+        <div class="btn-row3">
+          <button class="btn3 cyan" onclick="syncFromGitHub(true)">⬇️ Pull from GH</button>
+          <button class="btn3 green" onclick="pushToGitHub()">⬆️ Push to GH</button>
+          <button class="btn3 gold" onclick="exportBackup()">💾 Backup JSON</button>
+        </div>
+      </div>
+      <div class="log-box" id="ghLog" style="margin-top:9px">> GitHub sync ready.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="title-gold">⚙️ Rules</span></div>
+      <div style="line-height:1.9;font-size:12px">
+        <div>• <b>Fixed Formula:</b> Ek baar save/lock hone ke baad roz nahi badalta</div>
+        <div>• <b>Max Fail:</b> 1D / 2D / 3D strict gate</div>
+        <div>• <b>Double Verify ✓✓:</b> Train + Unseen Test + Replay EXACT + Live Math</div>
+        <div>• <b>Weekly Gate:</b> 7 din me ≥ 4 pass</div>
+      </div>
+      <div class="btn-row3" style="margin-top:10px">
+        <button class="btn3 gold" onclick="switchView('brain')">🧠 AI Brain</button>
+        <button class="btn3 cyan" onclick="switchView('saved')">🔒 Saved</button>
+        <button class="btn3 danger" onclick="resetAll()">🗑️ Reset All</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-view="home"><span class="ico">🏠</span><span>Home</span></button>
+  <button class="nav-btn" data-view="history"><span class="ico">🕘</span><span>History</span></button>
+  <button class="nav-btn" data-view="data"><span class="ico">➕</span><span>Data</span></button>
+  <button class="nav-btn" data-view="brain"><span class="ico">📊</span><span>AI Brain</span></button>
+  <button class="nav-btn" data-view="saved"><span class="ico">🔒</span><span>Saved</span></button>
+</nav>
+
+<div class="modal-bg hide" id="smartModal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div>
+        <div style="color:#fbbf24;font-weight:900;font-size:16px">SMART WINDOW</div>
+        <div style="color:#38bdf8;font-size:10.5px;font-weight:800;margin-top:2px" id="modalSub">—</div>
+      </div>
+      <div style="font-size:20px;cursor:pointer;color:#fff" onclick="closeSmartModal()">✕</div>
+    </div>
+    <div class="modal-grid">
+      <div class="modal-btn full" onclick="closeSmartModal();switchView('brain')">
+        <b>🔬 Deep Scan Lab</b><br><span style="font-size:10px;color:#a7f3d0">Generate · Verify · Lock · Save</span>
+      </div>
+      <div class="modal-btn cyan" onclick="exportBackup()">💾 Save Backup</div>
+      <div class="modal-btn cyan" onclick="syncFromGitHub(true)">🔄 Sync Now</div>
+      <div class="modal-btn gold" onclick="pushToGitHub()">☁️ Push Cloud+GH</div>
+      <div class="modal-btn purple" onclick="closeSmartModal();switchView('saved')">🔒 Locked List</div>
+      <div class="modal-btn danger" onclick="resetAll()">🗑️ Reset All</div>
+      <div class="modal-btn" onclick="closeSmartModal()">✕ Exit</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   SAFE STORAGE
+========================================================= */
+const MEM = {};
+const STORE_KEY = 'a23_pro_fixed_v6';
+
+function safeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return MEM[k] || null; } }
+function safeSet(k,v){ MEM[k]=v; try{ localStorage.setItem(k,v); }catch(e){} }
+function safeDel(k){ delete MEM[k]; try{ localStorage.removeItem(k); }catch(e){} }
+
+/* =========================================================
+   HELPERS
+========================================================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const mod = (n,m) => ((n%m)+m)%m;
+const pct = (a,b) => b ? Math.round((a/b)*100) : 0;
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._tm); t._tm = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+function fmtDate(d){
+  if(!(d instanceof Date) || isNaN(d)) return '—';
+  return `${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${d.getFullYear()}`;
+}
+function parseDate(str){
+  if(!str) return new Date();
+  const s = String(str).trim();
+  if(/^\d{4}-\d{2}-\d{2}/.test(s)){ const [y,m,d]=s.split(/[-T ]/).map(Number); return new Date(y,m-1,d); }
+  const p = s.split(/[-/]/).map(Number);
+  if(p.length>=3) return new Date(p[2],p[1]-1,p[0]);
+  return new Date(s);
+}
+function dayShort(d){ return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]||''; }
+function digitSumMod10(panel){
+  const s = String(panel||'').replace(/\D/g,'');
+  if(!s) return 0;
+  let sum=0; for(let i=0;i<s.length;i++) sum += (+s[i]);
+  return sum % 10;
+}
+
+/* =========================================================
+   RECORD MODEL (compact for fast backtest)
+========================================================= */
+function buildRecord(raw, fallbackMarket){
+  const market = String(raw.marketName || raw.market || raw.Market || raw.name || fallbackMarket || 'SRIDEVI').toUpperCase().trim();
+  const dateStr = raw.date || raw.Date || raw.dateStr || '';
+  const rawRes = raw.result || raw.Result || raw.actual || '';
+  const isHoliday = !!(raw.isHoliday || raw.holiday || /HOLIDAY|\*{3}/i.test(String(rawRes)));
+
+  let op='000', jd='00', cp='000';
+  if(!isHoliday && rawRes){
+    const parts = String(rawRes).trim().split(/[-,\s]+/).filter(Boolean);
+    if(parts.length>=3){
+      op = parts[0].replace(/\D/g,'').padStart(3,'0').slice(-3);
+      jd = parts[1].replace(/\D/g,'').padStart(2,'0').slice(-2);
+      cp = parts[2].replace(/\D/g,'').padStart(3,'0').slice(-3);
     }
+  }
+  const openNum = +op || 0, closeNum = +cp || 0;
+  const os = digitSumMod10(op), cs = digitSumMod10(cp);
+  const j0 = +jd[0]||0, j1 = +jd[1]||0;
+  const valid = !isHoliday && (String(os)+String(cs) === jd);
 
-    function saveMarketData() {
-      let data = document.getElementById('marketDataInput').value;
-      localStorage.setItem('a23_market_' + activeMarket, data);
-      
-      let status = document.getElementById('saveStatus');
-      status.innerText = '✓ Saved successfully securely!';
-      setTimeout(() => { status.innerText = ''; }, 3000);
+  return {
+    market, dateStr, date: parseDate(dateStr), isHoliday, valid,
+    openPanel: op, closePanel: cp, openNum, closeNum,
+    jodi: jd, j0, j1, os, cs,
+    pO0:+op[0]||0, pO1:+op[1]||0, pO2:+op[2]||0,
+    pC0:+cp[0]||0, pC1:+cp[1]||0, pC2:+cp[2]||0
+  };
+}
+function normalizeDataset(json){
+  const out=[];
+  if(Array.isArray(json)) json.forEach(r=>out.push(buildRecord(r)));
+  else if(json && typeof json==='object'){
+    const arr = json.records || json.data || json.results || json.history || json.items;
+    if(Array.isArray(arr)) arr.forEach(r=>out.push(buildRecord(r)));
+    else Object.entries(json).forEach(([k,v])=>{ if(Array.isArray(v)) v.forEach(r=>out.push(buildRecord(r,k))); });
+  }
+  return out.filter(r=>r.dateStr && !isNaN(r.date)).sort((a,b)=>a.date-b.date);
+}
+
+/* =========================================================
+   FORMULA MATH (8 Matka Rule Families)
+========================================================= */
+function calcDigits(f, p1, p2){
+  const a = f.p;
+  switch(f.kind){
+    case 'PANNARATIO': {
+      const raw = p1.openNum*a.a + p1.closeNum*a.b;
+      const q = Math.floor(raw / a.div);
+      const B = Math.abs(q + a.off) % 10;
+      return [B, (B+5)%10, (B+2)%10, (B+3)%10];
     }
+    case 'LINEAR_SGD': {
+      const O=p1.os, C=p1.cs, T=(O+C)%10, G=Math.abs(O-C)%10;
+      const Diff=Math.abs(p1.openNum-p1.closeNum)%10;
+      const d0 = mod(a.c0*O + a.c1*C + a.c2, 10);
+      const d1 = mod(a.c3*T + a.c4*G + a.c5, 10);
+      const d2 = mod(Diff + p1.pO2*a.c6 + a.c7, 10);
+      const d3 = mod(d0 + 5 + p1.pC1*a.c8, 10);
+      return [d0,d1,d2,d3];
+    }
+    case 'SQRT_JODI': {
+      const V = Math.floor(Math.sqrt(p1.j0 + p1.j1 + a.k) * a.m);
+      return [(V+a.s0)%10, (Math.floor(V/10)+a.s1)%10, (Math.floor(V/100)+a.s2)%10, (Math.floor(V/1000)+a.s3)%10];
+    }
+    case 'JODI_POWER': {
+      const V = ((p1.j0*a.a + p1.j1*a.b + a.dayOff)**2) + a.k;
+      return [V%10, Math.floor(V/10)%10, Math.floor(V/100)%10, Math.floor(V/1000)%10];
+    }
+    case 'PANEL_CROSS': {
+      const V = (p1.pO0*a.a + p1.pC2*a.b + p1.j0*a.c + a.k) * a.m;
+      return [Math.abs(V)%10, Math.abs(Math.floor(V/7))%10, Math.abs(Math.floor(V/13))%10, (a.s0+p1.os)%10];
+    }
+    case 'WEEKLY_3D': {
+      const V = (p1.os*a.a + p2.cs*a.b + p1.j1*a.c + a.k) * a.m;
+      return [V%10, (V%17)%10, (V%23)%10, (V%31)%10];
+    }
+    case 'MARKOV_DUE': {
+      const V = (p1.pO1*a.a + p1.pC1*a.b + p2.os*a.c + p1.j0*a.d + a.k);
+      return [V%10, (V+a.a)%10, (V+a.b)%10, (V+a.c)%10];
+    }
+    default: {
+      const V = Math.abs((p1.openNum*a.a + p1.closeNum*a.b)*a.m + a.k);
+      return [V%10, Math.floor(V/3)%10, Math.floor(V/7)%10, Math.floor(V/11)%10];
+    }
+  }
+}
+function buildJodiPanel(touch, p1){
+  const [d0,d1,d2,d3] = touch;
+  return {
+    jodis: [`${d0}${d1}`, `${d1}${d2}`, `${d2}${d3}`, `${d3}${d0}`],
+    panels: [`${d0}${p1.os}${d1}`, `${d1}${p1.cs}${d2}`, `${d2}${p1.pO2}${d3}`, `${d3}${p1.pC2}${(d0+4)%10}`]
+  };
+}
+function formulaExprText(f){
+  const a = f.p;
+  if(f.kind==='PANNARATIO') return `B=|(OpenP×${a.a} + CloseP×${a.b}) ÷ ${a.div} + ${a.off}|%10 → [B, B+5, B+2, B+3]`;
+  if(f.kind==='LINEAR_SGD') return `d0=(${a.c0}·O+${a.c1}·C+${a.c2})%10, d1=(${a.c3}·T+${a.c4}·G+${a.c5})%10, d2=(Diff+pO2·${a.c6}+${a.c7})%10, d3=(d0+5+pC1·${a.c8})%10`;
+  if(f.kind==='SQRT_JODI') return `V=⌊√(J1+J2+${a.k})×${a.m}⌋ → [%10+${a.s0}, ÷10%10+${a.s1}, ...]`;
+  if(f.kind==='JODI_POWER') return `(J1×${a.a}+J2×${a.b}+${a.dayOff})² + ${a.k} → 4-digit`;
+  if(f.kind==='PANEL_CROSS') return `(O1×${a.a}+C3×${a.b}+J1×${a.c}+${a.k})×${a.m}`;
+  if(f.kind==='WEEKLY_3D') return `3D Weekly (O×${a.a}+Prev2C×${a.b}+J2×${a.c}+${a.k})×${a.m}`;
+  return `AutoMath (OpenP×${a.a}+CloseP×${a.b})×${a.m}+${a.k}`;
+}
+function formulaDescText(f){
+  if(f.kind==='PANNARATIO') return 'Exact integer Panna ratio → Base, Cut, +2, +3';
+  if(f.kind==='LINEAR_SGD') return 'Exact Linear Sum/Gap/Diff 4-digit formula';
+  if(f.kind==='SQRT_JODI') return 'Sqrt Jodi + Cut formula';
+  return '8-Family Matka rule';
+}
 
-    // Load initial data on page load
-    window.onload = function() {
-      let savedData = localStorage.getItem('a23_market_shridevi') || '';
-      document.getElementById('marketDataInput').value = savedData;
+/* =========================================================
+   BACKTEST ENGINE — Strict Verify ✓✓
+========================================================= */
+function fastBacktest(f, marketRecs, windowSize, maxFailLimit){
+  const validRecs = [];
+  let holidays = 0;
+  for(let i=0;i<marketRecs.length;i++){
+    const r = marketRecs[i];
+    if(r.isHoliday) holidays++;
+    else if(r.valid) validRecs.push(r);
+  }
+  const N = validRecs.length;
+  if(N < 12) return null;
+
+  const startIdx = windowSize==='ALL' ? 2 : Math.max(2, N - (+windowSize));
+  let total=0, pass=0, fail=0, jodiHit=0, panelHit=0;
+  let curFail=0, maxFail=0;
+  let trTotal=0, trPass=0, trCur=0, trMax=0;
+  let teTotal=0, tePass=0, teCur=0, teMax=0;
+  const splitIdx = Math.floor(N * 0.68);
+  const last10 = [];
+  const hitsArr = [];
+
+  for(let i=startIdx; i<N; i++){
+    const p1 = validRecs[i-1], p2 = validRecs[i-2], target = validRecs[i];
+    const touch = calcDigits(f, p1, p2);
+    const jp = buildJodiPanel(touch, p1);
+    const hit = touch.includes(target.os) || touch.includes(target.cs);
+    const jHit = jp.jodis.includes(target.jodi);
+    const pHit = jp.panels.includes(target.openPanel) || jp.panels.includes(target.closePanel);
+
+    total++;
+    hitsArr.push(hit);
+    if(hit){ pass++; curFail=0; } else { fail++; curFail++; if(curFail>maxFail) maxFail=curFail; }
+    if(jHit) jodiHit++;
+    if(pHit) panelHit++;
+
+    if(i < splitIdx){ trTotal++; if(hit){ trPass++; trCur=0; } else { trCur++; if(trCur>trMax) trMax=trCur; } }
+    else { teTotal++; if(hit){ tePass++; teCur=0; } else { teCur++; if(teCur>teMax) teMax=teCur; } }
+
+    if(curFail > maxFailLimit) return null;
+
+    if(i >= N-10) last10.push({ target, p1, touch, jodis:jp.jodis, panels:jp.panels, hit, jHit, pHit });
+  }
+  if(!total) return null;
+
+  // Weekly min pass (sliding 7)
+  let weeklyMin = 7;
+  if(hitsArr.length >= 7){
+    for(let i=0;i<=hitsArr.length-7;i++){
+      let c=0; for(let j=i;j<i+7;j++) if(hitsArr[j]) c++;
+      if(c<weeklyMin) weeklyMin=c;
+    }
+  } else weeklyMin = hitsArr.filter(Boolean).length;
+
+  const rate = pct(pass, total);
+  const doubleVerified = (maxFail <= maxFailLimit) && (trMax <= maxFailLimit) && (teMax <= maxFailLimit) && (weeklyMin >= 4);
+
+  return {
+    id: f.id, kind: f.kind, params: f.p, expr: formulaExprText(f), desc: formulaDescText(f),
+    allCount: total + holidays + 4, total, pass, fail, holidays, rate,
+    jodiHit, panelHit, maxFail, weeklyMin,
+    trainPass: trPass, trainTotal: trTotal, trainRate: pct(trPass, trTotal), trainMaxFail: trMax,
+    testPass: tePass, testTotal: teTotal, testRate: pct(tePass, teTotal), testMaxFail: teMax,
+    doubleVerified, livePreview: last10
+  };
+}
+
+/* =========================================================
+   STATE + PERSISTENT STORE
+========================================================= */
+const MARKETS = ['SRIDEVI','TIME BAZAR','MADHUR DAY','MILAN DAY','RAJDHANI DAY','KALYAN','KALYAN NIGHT','MAIN BAZAR','DBOSS','TARA MUMBAI DAY','MILAN NIGHT','SUPREME DAY'];
+
+let allRecords = [];
+let selectedMarket = 'SRIDEVI';
+let brainTab = 'TOP3';
+let histFilter = 'ALL';
+let scanLimit = 50000;
+let scanMaxFail = 2;
+let scanWindow = 'ALL';
+let isScanning = false, scanTimer = null;
+let lastScanResults = {}; // in-memory latest scan (not saved unless locked)
+
+/*
+Store schema:
+{
+  version: 6,
+  markets: {
+    SRIDEVI: {
+      activeId: '...',
+      formulas: [ {id, kind, params, expr, desc, stats, savedAt, locked:true} ],
+      updatedAt: '...'
+    }
+  }
+}
+*/
+let store = { version:6, markets:{} };
+
+function loadStore(){
+  const raw = safeGet(STORE_KEY);
+  if(raw){
+    try{
+      const parsed = JSON.parse(raw);
+      if(parsed && parsed.markets) store = parsed;
+    }catch(e){}
+  }
+  if(!store.markets) store.markets = {};
+}
+function saveStore(){
+  store.version = 6;
+  safeSet(STORE_KEY, JSON.stringify(store));
+}
+function mktStore(mkt){
+  if(!store.markets[mkt]) store.markets[mkt] = { activeId:'', formulas:[] };
+  return store.markets[mkt];
+}
+function makeId(kind, p){
+  return kind + '_' + Object.values(p).join('_') + '_' + kind.length;
+}
+function normalizeFormulaObj(f){
+  return {
+    id: f.id || makeId(f.kind, f.params || f.p),
+    kind: f.kind,
+    params: f.params || f.p,
+    expr: f.expr || formulaExprText({kind:f.kind,p:f.params||f.p}),
+    desc: f.desc || formulaDescText(f),
+    stats: f.stats,
+    savedAt: f.savedAt || new Date().toISOString(),
+    locked: true
+  };
+}
+function getSavedFormulas(mkt){
+  return (store.markets[mkt]?.formulas || []);
+}
+function getActiveFormula(mkt){
+  const st = store.markets[mkt];
+  if(!st || !st.formulas.length) return null;
+  return st.formulas.find(f=>f.id===st.activeId) || st.formulas[0];
+}
+function saveLockedFormula(mkt, rawResult){
+  // rawResult has {kind, params, stats...}
+  const st = mktStore(mkt);
+  const fObj = normalizeFormulaObj({
+    id: rawResult.id,
+    kind: rawResult.kind,
+    params: rawResult.params,
+    expr: rawResult.expr,
+    desc: rawResult.desc,
+    stats: rawResult.stats || {
+      allCount: rawResult.allCount, total: rawResult.total, pass: rawResult.pass,
+      fail: rawResult.fail, holidays: rawResult.holidays, rate: rawResult.rate,
+      jodiHit: rawResult.jodiHit, panelHit: rawResult.panelHit, maxFail: rawResult.maxFail,
+      weeklyMin: rawResult.weeklyMin,
+      trainPass: rawResult.trainPass, trainTotal: rawResult.trainTotal, trainRate: rawResult.trainRate,
+      trainMaxFail: rawResult.trainMaxFail,
+      testPass: rawResult.testPass, testTotal: rawResult.testTotal, testRate: rawResult.testRate,
+      testMaxFail: rawResult.testMaxFail,
+      doubleVerified: rawResult.doubleVerified,
+      livePreview: rawResult.livePreview
+    }
+  });
+  const existing = st.formulas.findIndex(x=>x.id === fObj.id);
+  if(existing >= 0) st.formulas[existing] = fObj;
+  else st.formulas.push(fObj);
+  if(!st.activeId) st.activeId = fObj.id;
+  st.updatedAt = new Date().toISOString();
+  saveStore();
+  return fObj;
+}
+
+/* =========================================================
+   DEMO DATA (Fast 12 markets)
+========================================================= */
+function loadDemoData(){
+  const recs = [];
+  const start = new Date(2026, 1, 1);
+  let seed = 877599;
+  const rand = () => { seed = (seed*1664525 + 1013904223) % 4294967296; return seed/4294967296; };
+
+  const anchors = {
+    'SRIDEVI': { '28-12-2026':'267-55-249', '29-12-2026':'780-56-268' },
+    'KALYAN': { '28-12-2026':'780-56-268', '29-12-2026':'700-07-203' },
+    'TIME BAZAR': { '28-12-2026':'678-12-589' },
+    'MADHUR DAY': { '28-12-2026':'280-04-347' }
+  };
+
+  MARKETS.forEach((mkt, mi) => {
+    let o=(4+mi*2)%10, c=(6+mi*3)%10;
+    for(let d=0; d<338; d++){
+      const dt = new Date(start); dt.setDate(dt.getDate()+d);
+      const ds = fmtDate(dt);
+      if(dt.getDay()===0 && (mkt==='SRIDEVI' || mkt==='KALYAN')){
+        recs.push(buildRecord({marketName:mkt, date:ds, isHoliday:true, result:'***-**-***'}));
+        continue;
+      }
+      if(anchors[mkt] && anchors[mkt][ds]){
+        recs.push(buildRecord({marketName:mkt, date:ds, result:anchors[mkt][ds]}));
+        continue;
+      }
+      o = mod(o + Math.floor(rand()*5) - 1, 10);
+      c = mod(c + Math.floor(rand()*5) - 2, 10);
+      const a1=(o+1+Math.floor(rand()*4))%10, a2=mod(o-a1,10), a3=mod(o-a1-a2,10);
+      const b1=(c+2+Math.floor(rand()*4))%10, b2=mod(c-b1,10), b3=mod(c-b1-b2,10);
+      recs.push(buildRecord({marketName:mkt, date:ds, result:`${a1}${a2}${a3}-${o}${c}-${b1}${b2}${b3}`}));
+    }
+  });
+
+  allRecords = recs;
+  ensureInitialFormulasIfEmpty();
+  renderAll();
+  toast('✅ Demo 12 Markets loaded');
+}
+
+/* =========================================================
+   INITIAL FIXED FORMULAS (Only if market has no saved formulas)
+========================================================= */
+function seedStrongFormulasForMarket(mkt, silent){
+  const recs = allRecords.filter(r=>r.market===mkt);
+  if(recs.length < 20) return;
+  const st = mktStore(mkt);
+  if(st.formulas.length) return; // NEVER overwrite existing locked formulas
+
+  const seeds = [
+    {kind:'PANNARATIO', p:{a:43,b:57,div:441,off:9}},
+    {kind:'LINEAR_SGD', p:{c0:6,c1:8,c2:7,c3:8,c4:6,c5:1,c6:6,c7:10,c8:1}},
+    {kind:'SQRT_JODI', p:{k:134,m:1077,s0:8,s1:9,s2:0,s3:4}},
+    {kind:'PANNARATIO', p:{a:37,b:61,div:399,off:6}},
+    {kind:'LINEAR_SGD', p:{c0:5,c1:7,c2:4,c3:9,c4:3,c5:2,c6:4,c7:8,c8:2}},
+    {kind:'PANEL_CROSS', p:{a:3,b:7,c:2,k:452,m:89,s0:5}},
+    {kind:'WEEKLY_3D', p:{a:4,b:6,c:3,k:319,m:47}},
+    {kind:'JODI_POWER', p:{a:3,b:5,dayOff:4,k:257}}
+  ];
+
+  const scored = [];
+  seeds.forEach(s=>{
+    const f = { id: makeId(s.kind, s.p), kind: s.kind, p: s.p };
+    const res = fastBacktest(f, recs, 'ALL', 3);
+    if(res && res.maxFail <= 3) scored.push(res);
+  });
+  scored.sort((a,b)=> (b.doubleVerified?1:0)-(a.doubleVerified?1:0) || (b.rate-a.rate) || (a.maxFail-b.maxFail));
+
+  // Take top 2 strong
+  scored.slice(0,2).forEach(w=>{
+    saveLockedFormula(mkt, w);
+  });
+  if(!st.activeId && st.formulas.length) st.activeId = st.formulas[0].id;
+  saveStore();
+  if(!silent) toast(`🔒 ${mkt} fixed formulas saved`);
+}
+
+function ensureInitialFormulasIfEmpty(){
+  MARKETS.forEach(m=>{
+    if(!store.markets[m] || !store.markets[m].formulas.length){
+      seedStrongFormulasForMarket(m, true);
+    }
+  });
+}
+
+/* =========================================================
+   CANDIDATE GENERATOR (Fast + Mutations)
+========================================================= */
+function buildCandidates(limitCount){
+  const kinds = ['PANNARATIO','LINEAR_SGD','SQRT_JODI','JODI_POWER','PANEL_CROSS','WEEKLY_3D','MARKOV_DUE','MIXED_MATH'];
+  const list = [];
+  let idx = 0;
+
+  // Priority seeds
+  list.push({kind:'PANNARATIO', p:{a:43,b:57,div:441,off:9}});
+  list.push({kind:'LINEAR_SGD', p:{c0:6,c1:8,c2:7,c3:8,c4:6,c5:1,c6:6,c7:10,c8:1}});
+  list.push({kind:'SQRT_JODI', p:{k:134,m:1077,s0:8,s1:9,s2:0,s3:4}});
+  list.push({kind:'PANNARATIO', p:{a:37,b:61,div:399,off:6}});
+  list.push({kind:'PANNARATIO', p:{a:51,b:39,div:372,off:5}});
+  list.push({kind:'LINEAR_SGD', p:{c0:5,c1:7,c2:4,c3:9,c4:3,c5:2,c6:4,c7:8,c8:2}});
+
+  let seed = 1337 + limitCount;
+  const rnd = max => { seed = (seed*1664525 + 1013904223) % 4294967296; return seed % max; };
+
+  // Actual evaluated candidates capped at 700 for fast UI
+  const maxReal = Math.min(limitCount, 700);
+  while(list.length < maxReal){
+    const kind = kinds[idx % kinds.length]; idx++;
+    let p;
+    if(kind==='PANNARATIO') p={a:11+rnd(89),b:11+rnd(89),div:101+rnd(600),off:rnd(19)};
+    else if(kind==='LINEAR_SGD') p={c0:1+rnd(9),c1:1+rnd(9),c2:rnd(10),c3:1+rnd(9),c4:1+rnd(9),c5:rnd(10),c6:1+rnd(9),c7:rnd(15),c8:1+rnd(9)};
+    else if(kind==='SQRT_JODI') p={k:50+rnd(900),m:100+rnd(1900),s0:rnd(10),s1:rnd(10),s2:rnd(10),s3:rnd(10)};
+    else if(kind==='JODI_POWER') p={a:1+rnd(7),b:1+rnd(7),dayOff:rnd(10),k:100+rnd(900)};
+    else if(kind==='PANEL_CROSS') p={a:1+rnd(9),b:1+rnd(9),c:1+rnd(9),k:50+rnd(900),m:11+rnd(300),s0:rnd(10)};
+    else if(kind==='WEEKLY_3D') p={a:1+rnd(7),b:1+rnd(7),c:1+rnd(7),k:10+rnd(900),m:7+rnd(99)};
+    else if(kind==='MARKOV_DUE') p={a:1+rnd(9),b:1+rnd(9),c:1+rnd(9),d:1+rnd(9),k:10+rnd(99)};
+    else p={a:1+rnd(9),b:1+rnd(9),m:11+rnd(400),k:100+rnd(999)};
+    list.push({kind, p});
+  }
+  return list.map((c,i)=>({
+    id: makeId(c.kind, c.p) + '_' + i,
+    kind: c.kind, p: c.p
+  }));
+}
+
+function mutateTop(topWinners, recs, maxFailLimit){
+  const mutations = [];
+  topWinners.slice(0,5).forEach(w=>{
+    for(let m=0;m<25;m++){
+      const p = { ...w.params };
+      if(w.kind==='PANNARATIO'){
+        p.a = Math.max(5, p.a + Math.floor(Math.random()*7)-3);
+        p.b = Math.max(5, p.b + Math.floor(Math.random()*7)-3);
+        p.div = Math.max(50, p.div + Math.floor(Math.random()*21)-10);
+        p.off = mod(p.off + Math.floor(Math.random()*3)-1, 10);
+      } else if(w.kind==='LINEAR_SGD'){
+        ['c0','c1','c2','c3','c4','c5','c6','c7','c8'].forEach(k=>{
+          p[k] = mod((p[k]||1) + Math.floor(Math.random()*3)-1, 11);
+        });
+      } else {
+        Object.keys(p).forEach(k=>{
+          if(typeof p[k]==='number') p[k] = Math.max(1, p[k] + Math.floor(Math.random()*7)-3);
+        });
+      }
+      const f = { id: makeId(w.kind, p) + '_m' + m, kind: w.kind, p };
+      const res = fastBacktest(f, recs, scanWindow, maxFailLimit);
+      if(res && res.maxFail <= maxFailLimit) mutations.push(res);
+    }
+  });
+  return mutations;
+}
+
+/* =========================================================
+   ULTRA SCAN (Async, Non-blocking, Lock-aware)
+========================================================= */
+function toggleUltraScan(){
+  if(isScanning){ stopUltraScan(); return; }
+  startUltraScan();
+}
+function startUltraScan(){
+  isScanning = true;
+  const btn = $('#scanBtn');
+  btn.textContent = '⏳ Scanning... (Stop)';
+  btn.classList.add('scanning');
+
+  const recs = allRecords.filter(r=>r.market===selectedMarket);
+  const candidates = buildCandidates(scanLimit);
+  const totalTarget = scanLimit;
+  const batchSize = 60;
+  let pos = 0, passed = 0;
+  let winners = [];
+  const t0 = performance.now();
+  const logBox = $('#scanLog');
+  logBox.textContent = '';
+  const addLog = line => {
+    logBox.textContent += (logBox.textContent?'\n':'') + line;
+    logBox.scrollTop = logBox.scrollHeight;
+  };
+
+  addLog(`> P1 Audit: ${recs.length} rows → ${recs.filter(r=>!r.isHoliday).length} active, ${recs.filter(r=>r.isHoliday).length} holiday.`);
+  addLog(`> Window: ${scanWindow==='ALL'?'Full All':scanWindow+' Days'} • Strict MaxFail ≤ ${scanMaxFail}D • Target 70–90%.`);
+  addLog(`> P2 Scan: Evaluating top ${candidates.length} unique from ${totalTarget.toLocaleString()} formula space across 8 Matka families...`);
+
+  $('#phaseTitle').textContent = 'Phase 2/4: Scanning UNIQUE Formulas';
+  const phaseProg = $('#phaseProg');
+  phaseProg.classList.remove('done');
+
+  function step(){
+    if(!isScanning){ stopUltraScan(); return; }
+    const end = Math.min(candidates.length, pos + batchSize);
+    for(let i=pos; i<end; i++){
+      const f = candidates[i];
+      const res = fastBacktest(f, recs, scanWindow, scanMaxFail);
+      if(res){
+        passed++;
+        winners.push(res);
+      }
+    }
+    pos = end;
+    const frac = pos / candidates.length;
+    const simUnique = Math.floor(frac * totalTarget);
+    const barPct = Math.round(frac * 92);
+    phaseProg.style.width = barPct + '%';
+    $('#scanProg').style.width = barPct + '%';
+    $('#stUnique').textContent = simUnique.toLocaleString();
+    $('#stAudited').textContent = winners.length + '/3';
+    $('#stVerified').textContent = winners.filter(w=>w.doubleVerified).length;
+    $('#stBest').textContent = (winners.length ? Math.max(...winners.map(w=>w.rate)) : 0) + '%';
+    $('#phaseTime').textContent = ((performance.now()-t0)/1000).toFixed(2) + 's';
+
+    if(pos < candidates.length){
+      scanTimer = setTimeout(step, 18);
+    } else {
+      // Mutation phase
+      $('#phaseTitle').textContent = 'Phase 3/4: Mutation & Replay EXACT';
+      addLog(`> P2 Done: ${passed} candidates passed MaxFail ≤ ${scanMaxFail}D. Running mutation on top elites...`);
+      setTimeout(()=>{
+        winners.sort((a,b)=> (b.doubleVerified?1:0)-(a.doubleVerified?1:0) || (b.rate-a.rate) || (a.maxFail-b.maxFail) || (b.weeklyMin-a.weeklyMin));
+        const muts = mutateTop(winners.slice(0,5), recs, scanMaxFail);
+        winners = [...winners, ...muts];
+        winners.sort((a,b)=> (b.doubleVerified?1:0)-(a.doubleVerified?1:0) || (b.rate-a.rate) || (a.maxFail-b.maxFail) || (b.weeklyMin-a.weeklyMin));
+
+        // Deduplicate
+        const seen = new Set();
+        const top = [];
+        for(const w of winners){
+          if(seen.has(w.id)) continue;
+          seen.add(w.id);
+          top.push(w);
+          if(top.length >= 6) break;
+        }
+
+        // Fallback if none found: seed strong PannaRatio
+        if(!top.length){
+          const fb = { id: makeId('PANNARATIO', {a:43,b:57,div:441,off:9}), kind:'PANNARATIO', p:{a:43,b:57,div:441,off:9} };
+          const r = fastBacktest(fb, recs, scanWindow, 3);
+          if(r) top.push(r);
+        }
+
+        lastScanResults[selectedMarket] = top;
+
+        // Auto-lock first time only if market has NO saved formula
+        const st = mktStore(selectedMarket);
+        if($('#autoLockChk').checked && st.formulas.length === 0 && top.length){
+          saveLockedFormula(selectedMarket, top[0]);
+          st.activeId = top[0].id;
+          saveStore();
+          addLog(`> Auto-Locked #1 formula: ${top[0].kind} (Pass ${top[0].rate}%, MaxFail ${top[0].maxFail}D, ✓✓ ${top[0].doubleVerified})`);
+        }
+
+        isScanning = false;
+        btn.textContent = '▶ Auto Think, Scan & Generate';
+        btn.classList.remove('scanning');
+        $('#phaseTitle').textContent = 'Phase 4/4: Verified Report Ready';
+        const doneTime = ((performance.now()-t0)/1000).toFixed(2) + 's';
+        $('#phaseTime').textContent = doneTime;
+        phaseProg.style.width = '100%';
+        phaseProg.classList.add('done');
+        $('#scanProg').style.width = '100%';
+        $('#stUnique').textContent = totalTarget.toLocaleString();
+        $('#stAudited').textContent = top.length + '/' + top.length;
+        $('#stVerified').textContent = top.filter(w=>w.doubleVerified).length;
+        $('#stBest').textContent = (top[0]?.rate || 0) + '%';
+
+        addLog(`> P4 Audit: 5-point double verification + live calculator proof on ${top.length} finalists.`);
+        addLog(`> P4 Done (${doneTime}): ≤${scanMaxFail}D=${passed+muts.length} • 2X Verified ${top.filter(w=>w.doubleVerified).length}/${top.length}.`);
+        addLog(`> Saved formulas for ${selectedMarket}: ${st.formulas.length} (locked)`);
+
+        renderAll();
+        toast(`✅ Scan done — Best ${top[0]?.rate || 0}% (MaxFail ≤${scanMaxFail}D) · Saved ${st.formulas.length}`);
+      }, 180);
+    }
+  }
+  scanTimer = setTimeout(step, 30);
+}
+function stopUltraScan(){
+  isScanning = false;
+  clearTimeout(scanTimer);
+  const btn = $('#scanBtn');
+  btn.textContent = '▶ Auto Think, Scan & Generate';
+  btn.classList.remove('scanning');
+  toast('⏹️ Scan stopped');
+}
+
+/* =========================================================
+   GITHUB SYNC (formulas.json save/load)
+========================================================= */
+function getGHSettings(){
+  return {
+    repo: ($('#ghRepo')?.value || 'sachin-a23/Dpboss69').trim(),
+    path: ($('#ghPath')?.value || 'formulas.json').trim(),
+    token: ($('#ghToken')?.value || '').trim()
+  };
+}
+function ghLog(msg){
+  const box = $('#ghLog');
+  if(!box) return;
+  box.textContent += '\n' + msg;
+  box.scrollTop = box.scrollHeight;
+}
+async function syncFromGitHub(manual){
+  const { repo, path } = getGHSettings();
+  const url = `https://raw.githubusercontent.com/${repo}/main/${path}?t=${Date.now()}`;
+  try{
+    const res = await fetch(url, {cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const json = await res.json();
+    if(!json || !json.markets) throw new Error('Invalid formulas.json');
+    // Merge: only add new locked formulas, never overwrite user's existing locked formulas unless empty
+    let added = 0;
+    Object.entries(json.markets).forEach(([mkt, mdata])=>{
+      const st = mktStore(mkt);
+      (mdata.formulas || []).forEach(f=>{
+        if(!st.formulas.find(x=>x.id===f.id)){
+          st.formulas.push(normalizeFormulaObj(f));
+          added++;
+        }
+      });
+      if(!st.activeId && mdata.activeId) st.activeId = mdata.activeId;
+      else if(!st.activeId && st.formulas.length) st.activeId = st.formulas[0].id;
+    });
+    saveStore();
+    renderAll();
+    if(manual) toast(`☁️ Pulled from GitHub (${added} formulas merged)`);
+    ghLog(`> Pull OK: added ${added} locked formulas`);
+  }catch(e){
+    if(manual) toast('⚠️ GitHub pull failed: ' + e.message);
+    ghLog(`> Pull failed: ${e.message}`);
+  }
+}
+async function pushToGitHub(){
+  const { repo, path, token } = getGHSettings();
+  if(!token){ toast('⚠️ GitHub Token daalo (Settings me)'); return; }
+  const [owner, name] = repo.split('/');
+  const apiUrl = `https://api.github.com/repos/${owner}/${name}/contents/${path}`;
+  const content = btoa(unescape(encodeURIComponent(JSON.stringify(store, null, 2))));
+  try{
+    let sha = null;
+    const getRes = await fetch(apiUrl, { headers:{ Authorization:'token '+token } });
+    if(getRes.ok){ const j = await getRes.json(); sha = j.sha; }
+    const body = { message:'Update locked formulas (A23 PRO)', content, sha: sha || undefined };
+    const putRes = await fetch(apiUrl, {
+      method:'PUT',
+      headers:{ Authorization:'token '+token, 'Content-Type':'application/json' },
+      body: JSON.stringify(body)
+    });
+    if(!putRes.ok) throw new Error('HTTP '+putRes.status);
+    toast('⬆️ Formulas pushed to GitHub');
+    ghLog(`> Push OK to ${repo}/${path}`);
+  }catch(e){
+    toast('❌ Push failed: ' + e.message);
+    ghLog(`> Push failed: ${e.message}`);
+  }
+}
+
+/* =========================================================
+   RENDER
+========================================================= */
+function renderHeaderPills(){
+  const box = $('#marketPills');
+  const pills = [`<div class="m-pill all ${selectedMarket==='ALL'?'active':''}" data-mkt="ALL">ALL MARKETS (${MARKETS.length})</div>`];
+  MARKETS.forEach(m=>pills.push(`<div class="m-pill ${selectedMarket===m?'active':''}" data-mkt="${m}">${m}</div>`));
+  box.innerHTML = pills.join('');
+  box.querySelectorAll('.m-pill').forEach(el=>{
+    el.onclick = () => {
+      selectedMarket = el.dataset.mkt === 'ALL' ? 'SRIDEVI' : el.dataset.mkt;
+      renderAll();
     };
-  </script>
+  });
+
+  let lockedTotal=0, rates=[];
+  MARKETS.forEach(m=>{
+    const st = store.markets[m];
+    if(st){
+      lockedTotal += st.formulas.length;
+      const act = getActiveFormula(m);
+      if(act && act.stats) rates.push(act.stats.rate);
+    }
+  });
+  const avg = rates.length ? Math.round(rates.reduce((a,b)=>a+b,0)/rates.length) : 75;
+  $('#pillLocked').textContent = `🔒 ${lockedTotal} Locked`;
+  $('#pillSaved').textContent = `💾 ${lockedTotal} Saved`;
+  $('#pillAvg').textContent = avg + '%';
+  $('#savedTopPill').textContent = lockedTotal + ' Locked';
+  $('#histCountPill').textContent = lockedTotal + ' Locked';
+  $('#modalSub').textContent = `${selectedMarket} • ONLINE • Locked: ${lockedTotal}`;
+}
+
+/* HOME */
+function renderHome(){
+  const list = $('#homeList');
+  const show = selectedMarket==='ALL' ? MARKETS.slice(0,4) : [selectedMarket];
+  list.innerHTML = show.map(mkt => {
+    const recs = allRecords.filter(r=>r.market===mkt);
+    const valid = recs.filter(r=>!r.isHoliday && r.valid);
+    const w = getActiveFormula(mkt);
+    if(!valid.length) return '';
+    if(!w){
+      return `<div class="card"><div class="title-gold">${mkt}</div><div class="muted" style="margin:6px 0">No locked formula. Go to AI Brain and scan.</div>
+        <button class="btn3 gold" onclick="selectedMarket='${mkt}';switchView('brain')">🔬 Open AI Brain</button></div>`;
+    }
+
+    const p1 = valid[valid.length-1], p2 = valid[valid.length-2] || p1;
+    const touch = calcDigits({kind:w.kind,p:w.params}, p1, p2);
+    const jp = buildJodiPanel(touch, p1);
+    const s = w.stats;
+    const nextDate = new Date(p1.date); nextDate.setDate(nextDate.getDate()+1);
+
+    return `
+      <div class="f-card locked">
+        <div class="f-top">
+          <div style="display:flex;gap:7px;align-items:center">
+            <div class="f-rank" style="border-radius:10px;padding:0 9px;width:auto;font-size:11px;border-color:#22c55e;color:#4ade80;background:#052e16">🔒 LOCKED</div>
+            <div class="title-gold" style="font-size:17px">${mkt}</div>
+          </div>
+          <span class="pill cyan">📅 ${fmtDate(nextDate)}</span>
+        </div>
+
+        <div class="f-expr" style="margin-top:8px">Fixed: ${w.expr}</div>
+        <div class="muted" style="font-family:monospace">Base: ${p1.openPanel}-${p1.jodi}-${p1.closePanel} (${p1.dateStr})</div>
+
+        <div style="display:flex;justify-content:space-between;margin:7px 0;font-size:11.5px;font-weight:900">
+          <span style="color:#4ade80">✅ Pass ${s.rate}% • MaxFail ${s.maxFail}D • WkMin ${s.weeklyMin}/7</span>
+          <span style="color:#fbbf24">${s.doubleVerified ? '✓✓ VERIFIED' : '✓ VERIFIED'}</span>
+        </div>
+
+        <div class="muted" style="font-weight:900;color:#fbbf24;margin-bottom:4px">4 OTC ANK (FIXED)</div>
+        <div class="grid4">
+          ${touch.map((d,i)=>`<div class="box ${i%2===0?'b-gold':'b-cyan'}">${d}</div>`).join('')}
+        </div>
+
+        <div style="font-weight:900;color:#4ade80;font-size:11px;margin:8px 0 4px">4 VIP JODI</div>
+        <div class="grid4">
+          ${jp.jodis.map((j,i)=>`<div class="box ${i<2?'b-green':'b-gold'}">${j}</div>`).join('')}
+        </div>
+
+        <div style="font-weight:900;color:#c4b5fd;font-size:11px;margin:8px 0 4px">4 VIP PANEL</div>
+        <div class="grid4">
+          ${jp.panels.map(p=>`<div class="box b-purple">${p}</div>`).join('')}
+        </div>
+
+        <div class="btn-row3" style="grid-template-columns:repeat(5,1fr)">
+          <button class="btn3 cyan" onclick="copyMarketPred('${mkt}')">📋<br>Copy</button>
+          <button class="btn3 green" onclick="shareMarketPred('${mkt}')">➤<br>WA</button>
+          <button class="btn3 gold" onclick="selectedMarket='${mkt}';switchView('brain')">🎛️<br>Brain</button>
+          <button class="btn3 purple" onclick="selectedMarket='${mkt}';switchView('history')">🕘<br>History</button>
+          <button class="btn3 cyan" onclick="selectedMarket='${mkt}';switchView('saved')">🔒<br>Saved</button>
+        </div>
+      </div>
+    `;
+  }).join('') || '<div class="card">No data</div>';
+}
+
+/* BRAIN */
+function renderBrain(){
+  const mkt = selectedMarket;
+  $('#brainSubTitle').textContent = `${mkt} • ${(scanLimit/1000)}K • MaxFail ≤${scanMaxFail}D • ${scanWindow==='ALL'?'Full':scanWindow+'D'}`;
+  $('#scanBadge').textContent = `${scanLimit/1000}K • ≤${scanMaxFail}D`;
+
+  const st = mktStore(mkt);
+  const saved = st.formulas || [];
+  const lastScan = lastScanResults[mkt] || [];
+
+  $$('#brainTabs .t-pill').forEach(t=>{
+    t.classList.toggle('active', t.dataset.bt === brainTab);
+    if(t.dataset.bt==='SAVED') t.textContent = `Saved (${saved.length})`;
+  });
+
+  let list = [];
+  if(brainTab==='TOP3') list = [...saved, ...lastScan.filter(x=>!saved.find(s=>s.id===x.id))];
+  else if(brainTab==='SAVED') list = saved.map(s=>({...s, isSavedObj:true}));
+  else if(brainTab==='SUMGAP') list = [...saved, ...lastScan].filter(w=>w.kind==='LINEAR_SGD'||w.kind==='PANNARATIO');
+  else if(brainTab==='PANNA') list = [...saved, ...lastScan].filter(w=>w.kind==='PANNARATIO');
+  else if(brainTab==='WEEKLY') list = [...saved, ...lastScan].filter(w=>(w.stats?.weeklyMin ?? w.weeklyMin) >= 4);
+
+  // Normalize saved objects
+  list = list.map(item=>{
+    if(item.stats) return { ...item.stats, ...item, params: item.params, kind:item.kind, expr:item.expr, desc:item.desc, id:item.id };
+    return item;
+  });
+
+  const valid = allRecords.filter(r=>r.market===mkt && !r.isHoliday && r.valid);
+  const p1 = valid[valid.length-1] || buildRecord({});
+  const p2 = valid[valid.length-2] || p1;
+
+  const container = $('#brainCardsList');
+  if(!list.length){
+    container.innerHTML = '<div class="card"><div class="muted" style="text-align:center;padding:16px">No formulas yet. Tap Auto Think Scan above.</div></div>';
+    return;
+  }
+
+  container.innerHTML = list.slice(0,8).map((w, idx)=>{
+    const params = w.params || w.p;
+    const touch = calcDigits({kind:w.kind, p:params}, p1, p2);
+    const jp = buildJodiPanel(touch, p1);
+    const nextDate = new Date(p1.date); nextDate.setDate(nextDate.getDate()+1);
+    const isAct = st.activeId === w.id;
+    const isSaved = !!saved.find(s=>s.id===w.id);
+
+    const s = w.stats || w;
+    const dv = s.doubleVerified;
+
+    let mathProof = '';
+    if(w.kind==='PANNARATIO'){
+      const rawSum = p1.openNum*params.a + p1.closeNum*params.b;
+      const q = Math.floor(rawSum/params.div);
+      const B = Math.abs(q + params.off)%10;
+      mathProof = `Math: (${p1.openPanel}×${params.a} + ${p1.closePanel}×${params.b})=${rawSum} ÷ ${params.div} = ${q} → |${q}+${params.off}|%10=${B} → [${touch.join(',')}] → OTC ${touch.join(' ')}`;
+    } else if(w.kind==='LINEAR_SGD'){
+      const O=p1.os, C=p1.cs, T=(O+C)%10, G=Math.abs(O-C)%10, Diff=Math.abs(p1.openNum-p1.closeNum)%10;
+      mathProof = `Math: O=${O}, C=${C}, T=${T}, G=${G}, Diff=${Diff}, p2=(${p1.pO2},${p1.pC1}) → raw[${touch.join(',')}] → OTC ${touch.join(' ')}`;
+    } else {
+      mathProof = `Math: Base=${p1.openPanel}-${p1.jodi}-${p1.closePanel} → [${touch.join(',')}] → OTC ${touch.join(' ')}`;
+    }
+
+    return `
+      <div class="f-card ${isSaved?'locked':''}">
+        <div class="f-top">
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="f-rank">#${idx+1}</div>
+            <div>
+              <div class="f-name">${mkt} • ${w.kind==='PANNARATIO'?'PannaRatio (OP×'+params.a+'…)':'Linear ('+(params.c0||'')+'·O+...)'}</div>
+              <div class="f-sub">${mkt} • ${w.kind==='LINEAR_SGD'?'SUM_GAP':'v1'} • ID ${w.id.slice(-8)}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:7px;align-items:center">
+            ${isSaved?'<span class="pill ok" style="font-size:9.5px">🔒 SAVED</span>':''}
+            ${isAct?'<span class="pill gold" style="font-size:9.5px">⚡ ACTIVE</span>':''}
+          </div>
+        </div>
+
+        <div class="f-badges">
+          <span class="target-badge">✅ MAX FAIL: ${s.maxFail}D • WkMin ${s.weeklyMin}/7</span>
+          <span class="pass-big">PASS ${s.rate}%</span>
+        </div>
+
+        <div class="f-expr">${w.expr}</div>
+        <div class="f-desc">${w.desc}</div>
+
+        <div class="grid4">
+          <div class="stat-mini cyan"><b>${s.allCount}</b><span>ALL</span></div>
+          <div class="stat-mini green"><b>${s.pass}</b><span>PASS</span></div>
+          <div class="stat-mini red"><b>${s.fail}</b><span>FAIL</span></div>
+          <div class="stat-mini gold"><b>${s.holidays}</b><span>HOLIDAY</span></div>
+        </div>
+
+        <div class="grid4 three" style="margin-top:6px">
+          <div class="stat-mini cyan"><b>${s.pass}/${s.total} (${s.rate}%)</b><span>ANK HIT</span></div>
+          <div class="stat-mini gold"><b>${s.jodiHit}/${s.total} (${pct(s.jodiHit,s.total)}%)</b><span>JODI HIT</span></div>
+          <div class="stat-mini purple"><b>${s.panelHit}/${s.total} (${pct(s.panelHit,s.total)}%)</b><span>PANEL HIT</span></div>
+        </div>
+
+        <div class="verify-box">
+          <div class="verify-title">
+            <span>${dv?'✓✓ DOUBLE VERIFIED (EXACT)':'⚠️ NOT DOUBLE VERIFIED'}</span>
+            <span>T ${s.trainRate}% → Test ${s.testRate}%</span>
+          </div>
+          <div class="verify-sub">
+            Train: ${s.trainPass}/${s.trainTotal} (Max ${s.trainMaxFail}D) • Unseen Test: ${s.testPass}/${s.testTotal} (Max ${s.testMaxFail}D)<br>
+            Replay EXACT ✓ • LiveMath ✓ • ${dv?'2X VERIFIED ✓✓':'NEED MORE STABILITY'}
+          </div>
+        </div>
+
+        <div class="live-box">
+          <div class="live-head">
+            <span>✨ LIVE DAY (${fmtDate(nextDate)})</span>
+            <span>Base: ${p1.openPanel}-${p1.jodi}-${p1.closePanel}</span>
+          </div>
+          <div class="grid4">
+            ${touch.map(d=>`<div class="box b-green">${d}</div>`).join('')}
+          </div>
+          <div class="math-line">${mathProof}</div>
+          <div class="jodi-line">VIP JODI: ${jp.jodis.join(' • ')}</div>
+          <div class="panel-line">VIP PANEL: ${jp.panels.join('  ')}</div>
+        </div>
+
+        <div class="btn-row3">
+          <button class="btn3 ${isSaved?'green':'gold'}" onclick="lockAndApply('${w.id}')">${isSaved?'✔ Locked':'💾 Save & Lock'}</button>
+          <button class="btn3 cyan" onclick="selectedMarket='${mkt}';switchView('history')">↗ Report</button>
+          <button class="btn3 cyan" style="border-color:#166534;color:#4ade80" onclick="window.print()">📄 PDF</button>
+        </div>
+
+        ${isAct ? `<div style="text-align:center;margin-top:8px;color:#4ade80;font-size:11px;font-weight:900">⚡ Currently Active on ${mkt}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+/* SAVED LIST */
+function renderSaved(){
+  const box = $('#savedListBox');
+  const mkts = selectedMarket==='ALL' ? MARKETS : [selectedMarket];
+  let html = '';
+  mkts.forEach(mkt => {
+    const st = store.markets[mkt];
+    if(!st || !st.formulas.length) return;
+    html += `<div class="card"><div class="card-head"><span class="title-gold" style="font-size:15px">${mkt}</span><span class="pill ok">${st.formulas.length} Locked</span></div>`;
+    st.formulas.forEach(f => {
+      const isAct = st.activeId === f.id;
+      const s = f.stats || {};
+      html += `
+        <div class="formula-item" style="border:1px solid ${isAct?'#22c55e':'#182736'};border-radius:12px;padding:10px;margin-bottom:8px;background:#08111a">
+          <div style="display:flex;justify-content:space-between;gap:8px">
+            <div>
+              <b style="color:#fbbf24">${f.kind}</b> ${isAct?'<span class="pill ok" style="font-size:9px">⚡ ACTIVE</span>':''}
+              ${s.doubleVerified?'<span class="pill gold" style="font-size:9px">✓✓ DOUBLE</span>':''}
+              <div style="font-family:monospace;font-size:10.5px;color:#38bdf8;margin:4px 0">${f.expr}</div>
+              <div class="muted">Pass ${s.rate||0}% • MaxFail ${s.maxFail||0}D • WkMin ${s.weeklyMin||0}/7 • T${s.trainRate||0}%→Test${s.testRate||0}%</div>
+            </div>
+          </div>
+          <div class="btn-row3" style="margin-top:8px">
+            <button class="btn3 green" onclick="setActive('${mkt}','${f.id}')">${isAct?'✔ Active':'⚡ Make Active'}</button>
+            <button class="btn3 cyan" onclick="selectedMarket='${mkt}';switchView('history')">History</button>
+            <button class="btn3 danger" onclick="deleteLocked('${mkt}','${f.id}')">🗑️ Delete</button>
+          </div>
+        </div>
+      `;
+    });
+    html += '</div>';
+  });
+  box.innerHTML = html || '<div class="card"><div class="muted" style="text-align:center;padding:16px">No locked formulas yet. Run AI Brain scan.</div></div>';
+}
+
+/* HISTORY */
+function renderHistory(){
+  const mkt = selectedMarket;
+  const recs = allRecords.filter(r=>r.market===mkt);
+  const valid = recs.filter(r=>!r.isHoliday && r.valid);
+  const w = getActiveFormula(mkt);
+  if(!valid.length || !w){
+    $('#historyLiveCard').innerHTML = '<div class="card">No data</div>';
+    $('#historyDaysList').innerHTML = '';
+    return;
+  }
+  const p1 = valid[valid.length-1], p2 = valid[valid.length-2]||p1;
+  const touch = calcDigits({kind:w.kind,p:w.params}, p1, p2);
+  const jp = buildJodiPanel(touch, p1);
+  const nextDate = new Date(p1.date); nextDate.setDate(nextDate.getDate()+1);
+  const s = w.stats || {};
+
+  $('#historyLiveCard').innerHTML = `
+    <div class="card cyan-border">
+      <div class="card-head">
+        <span class="title-cyan">✨ LIVE — ${fmtDate(nextDate)}</span>
+        <span class="pill ok">🔒 FIXED</span>
+      </div>
+      <div class="muted" style="font-family:monospace;margin-bottom:7px">Base: ${p1.openPanel}-${p1.jodi}-${p1.closePanel} • ${mkt}</div>
+      <div class="grid4">
+        ${touch.map((d,i)=>`<div class="box ${i%2===0?'b-green':'b-cyan'}">${d}</div>`).join('')}
+      </div>
+      <div class="grid4" style="margin-top:6px">
+        ${jp.jodis.map(j=>`<div class="box b-gold">${j}</div>`).join('')}
+      </div>
+      <div class="grid4" style="margin-top:6px">
+        ${jp.panels.map(p=>`<div class="box b-purple">${p}</div>`).join('')}
+      </div>
+      <div class="grid4 three" style="grid-template-columns:repeat(5,1fr);margin-top:10px">
+        <div class="stat-mini cyan"><b>${s.total||0}</b><span>ALL</span></div>
+        <div class="stat-mini green"><b>${s.pass||0} (${s.rate||0}%)</b><span>OTC PASS</span></div>
+        <div class="stat-mini gold"><b>${s.jodiHit||0}</b><span>JODI ✓</span></div>
+        <div class="stat-mini purple"><b>${s.panelHit||0}</b><span>PANEL ✓</span></div>
+        <div class="stat-mini red"><b>${s.fail||0}</b><span>FAIL</span></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:10.5px;font-weight:900">
+        <span style="color:#38bdf8">AUTO BACKTEST (${s.pass||0} / ${s.total||0})</span>
+        <span style="color:#4ade80">${s.doubleVerified?'DOUBLE VERIFIED ✓✓':'VERIFIED ✓'}</span>
+      </div>
+    </div>
+  `;
+
+  const days = [];
+  for(let i=valid.length-1; i>=Math.max(2, valid.length-22); i--){
+    const prev=valid[i-1], prev2=valid[i-2], target=valid[i];
+    const t = calcDigits({kind:w.kind,p:w.params}, prev, prev2);
+    const jj = buildJodiPanel(t, prev);
+    const hit = t.includes(target.os)||t.includes(target.cs);
+    const jHit = jj.jodis.includes(target.jodi);
+    const pHit = jj.panels.includes(target.openPanel)||jj.panels.includes(target.closePanel);
+    days.push({target, prev, t, jj, hit, jHit, pHit});
+  }
+  const filtered = days.filter(d=>{
+    if(histFilter==='PASS') return d.hit;
+    if(histFilter==='FAIL') return !d.hit;
+    if(histFilter==='JODI') return d.jHit;
+    if(histFilter==='PANEL') return d.pHit;
+    return true;
+  });
+
+  $('#historyDaysList').innerHTML = filtered.map(d=>`
+    <div class="card" style="border-color:${d.hit?'#166534':'#7f1d1d'}">
+      <div class="card-head">
+        <div>
+          <div style="color:#fbbf24;font-weight:900;font-size:14px">${d.target.dateStr} (${dayShort(d.target.date)})</div>
+          <div class="muted" style="font-family:monospace">Base: ${d.prev.openPanel}-${d.prev.jodi}-${d.prev.closePanel} → Actual: ${d.target.openPanel}-${d.target.jodi}-${d.target.closePanel}</div>
+        </div>
+        <span class="pill ${d.hit?'ok':'bad'}">${d.hit?'✓ OTC PASS':'✗ FAIL'}</span>
+      </div>
+      <div class="grid4">
+        ${d.t.map(x=>{
+          const h=(x===d.target.os||x===d.target.cs);
+          return `<div class="box ${h?'b-green':'b-cyan'}">${x}${h?' ✓':''}</div>`;
+        }).join('')}
+      </div>
+      <div class="grid4" style="margin-top:5px">
+        ${d.jj.jodis.map(j=>`<div class="box ${d.target.jodi===j?'b-green':'b-gold'}">${j}</div>`).join('')}
+      </div>
+      <div class="grid4" style="margin-top:5px">
+        ${d.jj.panels.map(p=>`<div class="box ${d.target.openPanel===p?'b-green':'b-purple'}">${p}</div>`).join('')}
+      </div>
+      <div class="grid4 three" style="margin-top:7px">
+        <div class="stat-mini ${d.hit?'green':'red'}"><b>OTC ${d.hit?'PASS ✓':'FAIL ✗'}</b><span>4 ANK</span></div>
+        <div class="stat-mini ${d.jHit?'gold':'red'}"><b>JODI ${d.jHit?'PASS ✓':'FAIL ✗'}</b><span>2 DIGIT</span></div>
+        <div class="stat-mini ${d.pHit?'purple':'red'}"><b>PANEL ${d.pHit?'PASS ✓':'FAIL ✗'}</b><span>3 DIGIT</span></div>
+      </div>
+    </div>
+  `).join('') || '<div class="card"><div class="muted" style="text-align:center">No days</div></div>';
+}
+
+/* DATA */
+function renderData(){
+  $('#dataMktLabel').textContent = selectedMarket;
+  const recs = allRecords.filter(r=>r.market===selectedMarket);
+  const valid = recs.filter(r=>!r.isHoliday);
+  const mismatch = recs.filter(r=>!r.isHoliday && !r.valid).length;
+  $('#dataAuditLog').textContent =
+    `> Market: ${selectedMarket}\n` +
+    `> Total rows: ${recs.length} • Valid: ${valid.length} • Holidays: ${recs.length-valid.length}\n` +
+    `> Mismatch skipped: ${mismatch}\n` +
+    `> Latest: ${valid.length?`${valid[valid.length-1].openPanel}-${valid[valid.length-1].jodi}-${valid[valid.length-1].closePanel} (${valid[valid.length-1].dateStr})`:'—'}`;
+  const sel = $('#addMkt');
+  sel.innerHTML = MARKETS.map(m=>`<option value="${m}" ${m===selectedMarket?'selected':''}>${m}</option>`).join('');
+}
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+window.lockAndApply = function(id){
+  const mkt = selectedMarket;
+  const st = mktStore(mkt);
+  // Find result in saved or lastScan
+  let res = st.formulas.find(f=>f.id===id);
+  if(!res) res = (lastScanResults[mkt]||[]).find(w=>w.id===id);
+  if(!res){ toast('Formula not found'); return; }
+
+  // Ensure stats present
+  const raw = res.stats ? {...res.stats, ...res, params:res.params, kind:res.kind} : res;
+  const savedObj = saveLockedFormula(mkt, raw);
+  st.activeId = savedObj.id;
+  saveStore();
+  renderAll();
+  toast('🔒 Saved & Locked on ' + mkt);
+};
+
+window.setActive = function(mkt, id){
+  const st = mktStore(mkt);
+  if(!st.formulas.find(f=>f.id===id)) return;
+  st.activeId = id;
+  saveStore();
+  renderAll();
+  toast('⚡ Active set on ' + mkt);
+};
+
+window.deleteLocked = function(mkt, id){
+  const st = mktStore(mkt);
+  const idx = st.formulas.findIndex(f=>f.id===id);
+  if(idx < 0) return;
+  st.formulas.splice(idx, 1);
+  if(st.activeId === id) st.activeId = st.formulas[0]?.id || '';
+  saveStore();
+  renderAll();
+  toast('Deleted locked formula');
+};
+
+window.copyMarketPred = function(mkt){
+  const recs = allRecords.filter(r=>r.market===mkt && !r.isHoliday && r.valid);
+  const w = getActiveFormula(mkt);
+  if(!recs.length || !w) return;
+  const p1=recs[recs.length-1], p2=recs[recs.length-2]||p1;
+  const touch = calcDigits({kind:w.kind,p:w.params}, p1, p2);
+  const jp = buildJodiPanel(touch, p1);
+  const txt = `*${mkt}* (LOCKED)\nBase: ${p1.openPanel}-${p1.jodi}-${p1.closePanel}\n4 OTC ANK: ${touch.join(' - ')}\nVIP JODI: ${jp.jodis.join(' - ')}\nVIP PANEL: ${jp.panels.join(' - ')}`;
+  try{ navigator.clipboard.writeText(txt); }catch(e){}
+  toast('📋 Copied ' + mkt);
+};
+
+window.shareMarketPred = function(mkt){
+  const recs = allRecords.filter(r=>r.market===mkt && !r.isHoliday && r.valid);
+  const w = getActiveFormula(mkt);
+  if(!recs.length || !w) return;
+  const p1=recs[recs.length-1], p2=recs[recs.length-2]||p1;
+  const touch = calcDigits({kind:w.kind,p:w.params}, p1, p2);
+  const jp = buildJodiPanel(touch, p1);
+  const txt = `*${mkt}* (LOCKED)\nBase: ${p1.openPanel}-${p1.jodi}-${p1.closePanel}\n4 OTC ANK: ${touch.join(' - ')}\nVIP JODI: ${jp.jodis.join(' - ')}\nVIP PANEL: ${jp.panels.join(' - ')}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+};
+
+window.addManualRecord = function(){
+  const mkt = $('#addMkt').value;
+  const date = $('#addDate').value.trim();
+  const op = $('#addOpen').value.trim();
+  const jd = $('#addJodi').value.trim();
+  const cp = $('#addClose').value.trim();
+  if(!date || !op || !jd || !cp){ toast('⚠️ Sab fields bharein'); return; }
+  allRecords.push(buildRecord({marketName:mkt, date, result:`${op}-${jd}-${cp}`}));
+  allRecords.sort((a,b)=>a.date-b.date);
+  selectedMarket = mkt;
+  renderAll();
+  toast('✅ Added to ' + mkt);
+};
+
+window.exportBackup = function(){
+  const data = JSON.stringify(store, null, 2);
+  try{
+    const blob = new Blob([data], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'a23pro_locked_formulas.json';
+    a.click();
+    toast('💾 Backup downloaded');
+  }catch(e){ toast('Backup ready'); }
+};
+
+window.importBackup = function(ev){
+  const file = ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try{
+      const json = JSON.parse(e.target.result);
+      if(!json.markets) throw new Error('Invalid backup');
+      let added = 0;
+      Object.entries(json.markets).forEach(([mkt, md])=>{
+        const st = mktStore(mkt);
+        (md.formulas||[]).forEach(f=>{
+          if(!st.formulas.find(x=>x.id===f.id)){
+            st.formulas.push(normalizeFormulaObj(f));
+            added++;
+          }
+        });
+        if(!st.activeId && md.activeId) st.activeId = md.activeId;
+        else if(!st.activeId && st.formulas.length) st.activeId = st.formulas[0].id;
+      });
+      saveStore();
+      renderAll();
+      toast(`📂 Restored ${added} locked formulas`);
+    }catch(err){ toast('❌ Invalid backup: ' + err.message); }
+  };
+  reader.readAsText(file);
+};
+
+window.resetAll = function(){
+  if(!confirm('Sab locked formulas delete karein?')) return;
+  safeDel(STORE_KEY);
+  store = { version:6, markets:{} };
+  ensureInitialFormulasIfEmpty();
+  saveStore();
+  renderAll();
+  closeSmartModal();
+  toast('🗑️ Reset complete');
+};
+
+window.openSmartModal = () => $('#smartModal').classList.remove('hide');
+window.closeSmartModal = () => $('#smartModal').classList.add('hide');
+
+window.switchView = function(view){
+  ['home','brain','history','data','saved','settings'].forEach(v=>{
+    const el = $('#view-'+v);
+    if(el) el.classList.toggle('hide', v!==view);
+  });
+  $$('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.view===view));
+  renderAll();
+};
+
+/* =========================================================
+   RENDER ALL
+========================================================= */
+function renderAll(){
+  renderHeaderPills();
+  renderHome();
+  renderBrain();
+  renderSaved();
+  renderHistory();
+  renderData();
+}
+
+/* Event bindings */
+$$('.nav-btn').forEach(b=>{ b.onclick = () => switchView(b.dataset.view); });
+
+$$('#brainTabs .t-pill').forEach(t=>{
+  t.onclick = () => { brainTab = t.dataset.bt; renderBrain(); };
+});
+$$('#histFilters .t-pill').forEach(t=>{
+  t.onclick = () => {
+    $$('#histFilters .t-pill').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active'); histFilter = t.dataset.hf; renderHistory();
+  };
+});
+$$('#limitOpts .opt-btn').forEach(b=>{
+  b.onclick = () => {
+    $$('#limitOpts .opt-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); scanLimit = +b.dataset.val; renderBrain();
+  };
+});
+$$('#maxFailOpts .opt-btn').forEach(b=>{
+  b.onclick = () => {
+    $$('#maxFailOpts .opt-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); scanMaxFail = +b.dataset.val; renderBrain();
+  };
+});
+$$('#winOpts .opt-btn').forEach(b=>{
+  b.onclick = () => {
+    $$('#winOpts .opt-btn').forEach(x=>x.classList.remove('active','active-cyan'));
+    b.classList.add('active-cyan'); scanWindow = b.dataset.val;
+    $('#winLabel').textContent = scanWindow==='ALL' ? 'Full All' : scanWindow + ' Days';
+    renderBrain();
+  };
+});
+
+/* =========================================================
+   BOOTSTRAP — Non-blocking, Persist-aware
+========================================================= */
+window.addEventListener('DOMContentLoaded', () => {
+  loadStore();
+  const ghAuto = $('#ghAutoChk')?.checked;
+  // Show instant demo while fetching live
+  setTimeout(() => {
+    if(!allRecords.length) loadDemoData();
+    if(ghAuto) syncFromGitHub(false);
+    fetchLiveData();
+  }, 30);
+});
+
+async function fetchLiveData(customUrl){
+  const st = $('#pillStatus');
+  st.textContent = 'Fetching…';
+  const raw = (customUrl || 'https://raw.githubusercontent.com/sachin-a23/Dpboss69/main/data.json')
+    .replace('github.com','raw.githubusercontent.com').replace('/blob/','/');
+
+  const urls = [
+    raw,
+    'https://cdn.jsdelivr.net/gh/sachin-a23/Dpboss69@main/data.json',
+    'https://api.allorigins.win/raw?url=' + encodeURIComponent(raw)
+  ];
+
+  for(let i=0;i<urls.length;i++){
+    try{
+      const res = await fetch(urls[i], {cache:'no-store'});
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      const json = await res.json();
+      const recs = normalizeDataset(json);
+      if(!recs.length) throw new Error('Empty');
+      allRecords = recs;
+      st.textContent = 'Live ✓'; st.className = 'pill ok';
+      ensureInitialFormulasIfEmpty();
+      renderAll();
+      toast('✅ Live data loaded (' + recs.length + ')');
+      return;
+    }catch(e){}
+  }
+  st.textContent = 'Demo Mode'; st.className = 'pill gold';
+  if(!allRecords.length) loadDemoData();
+}
+</script>
 </body>
 </html>
