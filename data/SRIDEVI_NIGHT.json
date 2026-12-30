@@ -1,0 +1,22 @@
+{
+  "market": "SRIDEVI_NIGHT",
+  "last_updated": "12/30/2026, 8:34:06 AM",
+  "total_records": 3,
+  "records": [
+    {
+      "date": "30-11-2026",
+      "result": "467 - 71 - 290",
+      "isHoliday": false
+    },
+    {
+      "date": "01-12-2026",
+      "result": "247 - 33 - 238",
+      "isHoliday": false
+    },
+    {
+      "date": "02-12-2026",
+      "result": "278 - 71 - 236",
+      "isHoliday": false
+    }
+  ]
+}

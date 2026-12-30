@@ -1,0 +1,22 @@
+{
+  "market": "MILAN_NIGHT",
+  "last_updated": "12/30/2026, 8:34:06 AM",
+  "total_records": 3,
+  "records": [
+    {
+      "date": "30-11-2026",
+      "result": "229 - 35 - 780",
+      "isHoliday": false
+    },
+    {
+      "date": "01-12-2026",
+      "result": "457 - 62 - 129",
+      "isHoliday": false
+    },
+    {
+      "date": "02-12-2026",
+      "result": "570 - 23 - 580",
+      "isHoliday": false
+    }
+  ]
+}

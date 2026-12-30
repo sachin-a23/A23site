@@ -1,0 +1,22 @@
+{
+  "market": "MADHUR_NIGHT",
+  "last_updated": "12/30/2026, 8:34:06 AM",
+  "total_records": 3,
+  "records": [
+    {
+      "date": "30-11-2026",
+      "result": "156 - 22 - 138",
+      "isHoliday": false
+    },
+    {
+      "date": "01-12-2026",
+      "result": "789 - 45 - 168",
+      "isHoliday": false
+    },
+    {
+      "date": "02-12-2026",
+      "result": "239 - 49 - 270",
+      "isHoliday": false
+    }
+  ]
+}

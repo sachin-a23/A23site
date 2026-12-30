@@ -1,0 +1,392 @@
+{
+  "market": "RAJDHANI_DAY",
+  "last_updated": "12/30/2026, 8:34:06 AM",
+  "total_records": 77,
+  "records": [
+    {
+      "date": "05-10-2026",
+      "result": "170 - 83 - 256",
+      "isHoliday": false
+    },
+    {
+      "date": "06-10-2026",
+      "result": "112 - 45 - 168",
+      "isHoliday": false
+    },
+    {
+      "date": "08-10-2026",
+      "result": "689 - 32 - 345",
+      "isHoliday": false
+    },
+    {
+      "date": "09-10-2026",
+      "result": "550 - 07 - 340",
+      "isHoliday": false
+    },
+    {
+      "date": "10-10-2026",
+      "result": "128 - 10 - 460",
+      "isHoliday": false
+    },
+    {
+      "date": "11-10-2026",
+      "result": "*** - ** - ***",
+      "isHoliday": true
+    },
+    {
+      "date": "12-10-2026",
+      "result": "560 - 11 - 137",
+      "isHoliday": false
+    },
+    {
+      "date": "13-10-2026",
+      "result": "177 - 57 - 278",
+      "isHoliday": false
+    },
+    {
+      "date": "14-10-2026",
+      "result": "160 - 73 - 788",
+      "isHoliday": false
+    },
+    {
+      "date": "15-10-2026",
+      "result": "229 - 30 - 460",
+      "isHoliday": false
+    },
+    {
+      "date": "16-10-2026",
+      "result": "789 - 49 - 126",
+      "isHoliday": false
+    },
+    {
+      "date": "17-10-2026",
+      "result": "147 - 23 - 139",
+      "isHoliday": false
+    },
+    {
+      "date": "18-10-2026",
+      "result": "*** - ** - ***",
+      "isHoliday": true
+    },
+    {
+      "date": "19-10-2026",
+      "result": "357 - 56 - 466",
+      "isHoliday": false
+    },
+    {
+      "date": "20-10-2026",
+      "result": "490 - 31 - 380",
+      "isHoliday": false
+    },
+    {
+      "date": "21-10-2026",
+      "result": "478 - 94 - 356",
+      "isHoliday": false
+    },
+    {
+      "date": "22-10-2026",
+      "result": "250 - 78 - 350",
+      "isHoliday": false
+    },
+    {
+      "date": "23-10-2026",
+      "result": "368 - 76 - 367",
+      "isHoliday": false
+    },
+    {
+      "date": "24-10-2026",
+      "result": "448 - 63 - 670",
+      "isHoliday": false
+    },
+    {
+      "date": "25-10-2026",
+      "result": "*** - ** - ***",
+      "isHoliday": true
+    },
+    {
+      "date": "26-10-2026",
+      "result": "560 - 18 - 567",
+      "isHoliday": false
+    },
+    {
+      "date": "27-10-2026",
+      "result": "468 - 87 - 377",
+      "isHoliday": false
+    },
+    {
+      "date": "28-10-2026",
+      "result": "569 - 00 - 136",
+      "isHoliday": false
+    },
+    {
+      "date": "29-10-2026",
+      "result": "133 - 75 - 780",
+      "isHoliday": false
+    },
+    {
+      "date": "30-10-2026",
+      "result": "158 - 40 - 488",
+      "isHoliday": false
+    },
+    {
+      "date": "31-10-2026",
+      "result": "578 - 07 - 359",
+      "isHoliday": false
+    },
+    {
+      "date": "01-11-2026",
+      "result": "*** - ** - ***",
+      "isHoliday": true
+    },
+    {
+      "date": "02-11-2026",
+      "result": "290 - 16 - 790",
+      "isHoliday": false
+    },
+    {
+      "date": "03-11-2026",
+      "result": "240 - 64 - 680",
+      "isHoliday": false
+    },
+    {
+      "date": "12-11-2026",
+      "result": "*** - ** - ***",
+      "isHoliday": true
+    },
+    {
+      "date": "13-11-2026",
+      "result": "*** - ** - ***",
+      "isHoliday": true
+    },
+    {
+      "date": "14-11-2026",
+      "result": "*** - ** - ***",
+      "isHoliday": true
+    },
+    {
+      "date": "15-11-2026",
+      "result": "*** - ** - ***",
+      "isHoliday": true
+    },
+    {
+      "date": "16-11-2026",
+      "result": "289 - 90 - 479",
+      "isHoliday": false
+    },
+    {
+      "date": "17-11-2026",
+      "result": "129 - 23 - 157",
+      "isHoliday": false
+    },
+    {
+      "date": "18-11-2026",
+      "result": "355 - 30 - 280",
+      "isHoliday": false
+    },
+    {
+      "date": "19-11-2026",
+      "result": "260 - 84 - 789",
+      "isHoliday": false
+    },
+    {
+      "date": "20-11-2026",
+      "result": "350 - 83 - 300",
+      "isHoliday": false
+    },
+    {
+      "date": "21-11-2026",
+      "result": "259 - 68 - 468",
+      "isHoliday": false
+    },
+    {
+      "date": "22-11-2026",
+      "result": "*** - ** - ***",
+      "isHoliday": true
+    },
+    {
+      "date": "23-11-2026",
+      "result": "243 - 93 - 599",
+      "isHoliday": false
+    },
+    {
+      "date": "24-11-2026",
+      "result": "330 - 62 - 246",
+      "isHoliday": false
+    },
+    {
+      "date": "25-11-2026",
+      "result": "567 - 85 - 267",
+      "isHoliday": false
+    },
+    {
+      "date": "26-11-2026",
+      "result": "337 - 31 - 146",
+      "isHoliday": false
+    },
+    {
+      "date": "27-11-2026",
+      "result": "248 - 40 - 334",
+      "isHoliday": false
+    },
+    {
+      "date": "28-11-2026",
+      "result": "380 - 15 - 140",
+      "isHoliday": false
+    },
+    {
+      "date": "29-11-2026",
+      "result": "*** - ** - ***",
+      "isHoliday": true
+    },
+    {
+      "date": "30-11-2026",
+      "result": "189 - 83 - 256",
+      "isHoliday": false
+    },
+    {
+      "date": "01-12-2026",
+      "result": "170 - 82 - 589",
+      "isHoliday": false
+    },
+    {
+      "date": "02-12-2026",
+      "result": "237 - 23 - 238",
+      "isHoliday": false
+    },
+    {
+      "date": "03-12-2026",
+      "result": "200 - 29 - 117",
+      "isHoliday": false
+    },
+    {
+      "date": "04-12-2026",
+      "result": "356 - 40 - 370",
+      "isHoliday": false
+    },
+    {
+      "date": "05-12-2026",
+      "result": "226 - 04 - 248",
+      "isHoliday": false
+    },
+    {
+      "date": "06-12-2026",
+      "result": "*** - ** - ***",
+      "isHoliday": true
+    },
+    {
+      "date": "07-12-2026",
+      "result": "360 - 90 - 190",
+      "isHoliday": false
+    },
+    {
+      "date": "08-12-2026",
+      "result": "458 - 72 - 570",
+      "isHoliday": false
+    },
+    {
+      "date": "09-12-2026",
+      "result": "460 - 05 - 267",
+      "isHoliday": false
+    },
+    {
+      "date": "10-12-2026",
+      "result": "670 - 35 - 690",
+      "isHoliday": false
+    },
+    {
+      "date": "11-12-2026",
+      "result": "139 - 38 - 134",
+      "isHoliday": false
+    },
+    {
+      "date": "12-12-2026",
+      "result": "668 - 02 - 480",
+      "isHoliday": false
+    },
+    {
+      "date": "13-12-2026",
+      "result": "*** - ** - ***",
+      "isHoliday": true
+    },
+    {
+      "date": "14-12-2026",
+      "result": "579 - 17 - 359",
+      "isHoliday": false
+    },
+    {
+      "date": "15-12-2026",
+      "result": "113 - 52 - 138",
+      "isHoliday": false
+    },
+    {
+      "date": "16-12-2026",
+      "result": "136 - 03 - 670",
+      "isHoliday": false
+    },
+    {
+      "date": "17-12-2026",
+      "result": "339 - 56 - 457",
+      "isHoliday": false
+    },
+    {
+      "date": "18-12-2026",
+      "result": "127 - 01 - 155",
+      "isHoliday": false
+    },
+    {
+      "date": "19-12-2026",
+      "result": "156 - 26 - 123",
+      "isHoliday": false
+    },
+    {
+      "date": "20-12-2026",
+      "result": "*** - ** - ***",
+      "isHoliday": true
+    },
+    {
+      "date": "21-12-2026",
+      "result": "359 - 78 - 116",
+      "isHoliday": false
+    },
+    {
+      "date": "22-12-2026",
+      "result": "248 - 40 - 235",
+      "isHoliday": false
+    },
+    {
+      "date": "23-12-2026",
+      "result": "220 - 47 - 557",
+      "isHoliday": false
+    },
+    {
+      "date": "24-12-2026",
+      "result": "600 - 61 - 579",
+      "isHoliday": false
+    },
+    {
+      "date": "25-12-2026",
+      "result": "479 - 00 - 235",
+      "isHoliday": false
+    },
+    {
+      "date": "26-12-2026",
+      "result": "237 - 29 - 270",
+      "isHoliday": false
+    },
+    {
+      "date": "27-12-2026",
+      "result": "*** - ** - ***",
+      "isHoliday": true
+    },
+    {
+      "date": "28-12-2026",
+      "result": "116 - 84 - 789",
+      "isHoliday": false
+    },
+    {
+      "date": "29-12-2026",
+      "result": "279 - 88 - 459",
+      "isHoliday": false
+    }
+  ]
+}

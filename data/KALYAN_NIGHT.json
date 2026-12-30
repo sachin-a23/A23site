@@ -1,0 +1,22 @@
+{
+  "market": "KALYAN_NIGHT",
+  "last_updated": "12/30/2026, 8:34:06 AM",
+  "total_records": 3,
+  "records": [
+    {
+      "date": "30-11-2026",
+      "result": "789 - 45 - 140",
+      "isHoliday": false
+    },
+    {
+      "date": "01-12-2026",
+      "result": "578 - 00 - 578",
+      "isHoliday": false
+    },
+    {
+      "date": "02-12-2026",
+      "result": "790 - 64 - 158",
+      "isHoliday": false
+    }
+  ]
+}

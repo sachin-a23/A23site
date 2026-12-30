@@ -1,0 +1,66 @@
+{
+  "version": "2.0",
+  "last_updated": "12/30/2026, 8:34:06 AM",
+  "markets": [
+    {
+      "name": "KALYAN",
+      "file": "KALYAN.json",
+      "count": 344
+    },
+    {
+      "name": "KALYAN_NIGHT",
+      "file": "KALYAN_NIGHT.json",
+      "count": 3
+    },
+    {
+      "name": "MADHUR_DAY",
+      "file": "MADHUR_DAY.json",
+      "count": 89
+    },
+    {
+      "name": "MADHUR_NIGHT",
+      "file": "MADHUR_NIGHT.json",
+      "count": 3
+    },
+    {
+      "name": "MAIN_BAZAR",
+      "file": "MAIN_BAZAR.json",
+      "count": 3
+    },
+    {
+      "name": "MILAN_DAY",
+      "file": "MILAN_DAY.json",
+      "count": 343
+    },
+    {
+      "name": "MILAN_NIGHT",
+      "file": "MILAN_NIGHT.json",
+      "count": 3
+    },
+    {
+      "name": "RAJDHANI_DAY",
+      "file": "RAJDHANI_DAY.json",
+      "count": 77
+    },
+    {
+      "name": "RAJDHANI_NIGHT",
+      "file": "RAJDHANI_NIGHT.json",
+      "count": 3
+    },
+    {
+      "name": "SRIDEVI",
+      "file": "SRIDEVI.json",
+      "count": 344
+    },
+    {
+      "name": "SRIDEVI_NIGHT",
+      "file": "SRIDEVI_NIGHT.json",
+      "count": 3
+    },
+    {
+      "name": "TIME_BAZAR",
+      "file": "TIME_BAZAR.json",
+      "count": 344
+    }
+  ]
+}
