@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A23 PRO — Live Market Charts (Panel & Jodi)</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:#f5e6cc;color:#111;padding-bottom:86px;
+  }
+
+  /* TOP BAR */
+  .top-bar{
+    position:sticky;top:0;z-index:30;
+    background:linear-gradient(135deg,#1e1b4b,#312e81);
+    color:#fff;padding:10px 12px;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    box-shadow:0 4px 12px rgba(0,0,0,.25);
+  }
+  .brand{font-weight:900;font-size:15px;color:#fde047;letter-spacing:.4px}
+  .mode-btns{display:flex;gap:6px}
+  .mode-btn{
+    padding:6px 11px;border-radius:8px;border:1px solid #fde047;
+    background:#1e1b4b;color:#fde047;font-weight:800;font-size:11px;cursor:pointer;
+  }
+  .mode-btn.active{background:#facc15;color:#1c1200}
+
+  /* MARKET LIST VIEW (Screenshot 2 style) */
+  .market-list{padding:8px}
+  .mkt-row{
+    background:linear-gradient(180deg,#f7c59f,#f3b683);
+    border:1.5px solid #b45309;border-radius:10px;
+    padding:10px 8px;margin-bottom:8px;
+    display:grid;grid-template-columns:58px 1fr 58px;align-items:center;gap:6px;
+    box-shadow:0 2px 6px rgba(0,0,0,.12);
+  }
+  .mkt-row.highlight{
+    background:linear-gradient(180deg,#fef08a,#fde047);
+    border-color:#ca8a04;
+  }
+  .side-btn{
+    background:#3b0764;color:#fff;border:none;border-radius:10px;
+    padding:8px 4px;font-weight:900;font-size:11px;cursor:pointer;
+    box-shadow:0 2px 4px rgba(0,0,0,.25);
+  }
+  .side-btn:active{transform:scale(.96)}
+  .mkt-center{text-align:center}
+  .mkt-name{
+    font-weight:900;font-size:16px;color:#1d4ed8;
+    font-style:italic;text-transform:uppercase;letter-spacing:.3px;
+  }
+  .mkt-name.purple{color:#581c87}
+  .mkt-result{
+    font-weight:900;font-size:19px;color:#7e22ce;
+    margin:2px 0;font-style:italic;letter-spacing:.5px;
+  }
+  .mkt-time{font-size:10.5px;font-weight:800;color:#1e293b;font-style:italic}
+
+  /* PANEL CHART VIEW (Screenshot 1 style) */
+  .chart-header{
+    background:linear-gradient(90deg,#581c87,#7e22ce,#581c87);
+    color:#fff;text-align:center;font-weight:900;
+    font-size:13.5px;padding:10px 8px;line-height:1.35;
+    border-bottom:2px solid #facc15;
+  }
+  .chart-tools{
+    display:flex;gap:6px;padding:8px;background:#fff7ed;
+    border-bottom:1px solid #d97706;overflow-x:auto;
+  }
+  .chart-tools select,.chart-tools button{
+    padding:7px 10px;border-radius:8px;border:1px solid #b45309;
+    background:#fff;color:#7c2d12;font-weight:800;font-size:11.5px;cursor:pointer;
+  }
+  .chart-tools button.active{background:#facc15;color:#1c1200}
+
+  .table-wrap{overflow-x:auto}
+  table{
+    width:100%;min-width:680px;border-collapse:collapse;
+    background:#f5cba7;font-size:11px;
+  }
+  th{
+    background:#facc15;color:#111827;font-weight:900;
+    border:1px solid #b45309;padding:7px 4px;font-size:11.5px;
+  }
+  td{
+    border:1px solid #c2410c;padding:5px 3px;text-align:center;
+    vertical-align:middle;background:#f7cba4;
+  }
+  td.date-col{
+    background:#fde68a;font-weight:900;color:#7c2d12;
+    font-size:10px;line-height:1.25;white-space:nowrap;
+  }
+  .cell-open{color:#0369a1;font-weight:900;font-size:11px;line-height:1.15}
+  .cell-jodi{color:#111827;font-weight:900;font-size:15px;line-height:1.15;letter-spacing:.3px}
+  .cell-jodi.hot{color:#dc2626}
+  .cell-close{color:#15803d;font-weight:900;font-size:11px;line-height:1.15}
+  .cell-panel{color:#6b21a8;font-weight:800;font-size:9.5px;line-height:1.1}
+  .holiday-cell{color:#9a3412;font-weight:900;font-size:11px}
+
+  /* BOTTOM LIVE RESULT BAR */
+  .live-footer{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:linear-gradient(180deg,#fde68a,#f5cba7);
+    border-top:2px solid #b45309;padding:8px 12px;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    box-shadow:0 -4px 12px rgba(0,0,0,.18);
+  }
+  .live-left{display:flex;flex-direction:column;gap:2px}
+  .live-badge{
+    display:inline-flex;align-items:center;gap:5px;
+    background:#3b0764;color:#fff;font-weight:900;font-size:10px;
+    padding:3px 9px;border-radius:999px;width:fit-content;
+  }
+  .live-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block}
+  .live-mkt{font-weight:900;color:#9d174d;font-size:15px;font-style:italic}
+  .live-res{font-weight:900;color:#0369a1;font-size:20px;letter-spacing:.5px}
+  .live-actions{display:flex;flex-direction:column;gap:6px}
+  .pink-btn{
+    background:linear-gradient(135deg,#ec4899,#be185d);color:#fff;border:none;
+    border-radius:10px;padding:8px 14px;font-weight:900;font-size:11.5px;cursor:pointer;
+  }
+  .purple-btn{
+    background:linear-gradient(135deg,#6d28d9,#4c1d95);color:#fff;border:none;
+    border-radius:10px;padding:7px 14px;font-weight:900;font-size:11.5px;cursor:pointer;
+  }
+  .hide{display:none!important}
+  .toast{
+    position:fixed;bottom:94px;left:50%;transform:translateX(-50%);
+    background:#1e1b4b;color:#fde047;padding:8px 14px;border-radius:999px;
+    font-size:11.5px;font-weight:800;z-index:99;opacity:0;transition:.2s;pointer-events:none;
+  }
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="brand">📊 A23 PRO LIVE CHARTS</div>
+  <div class="mode-btns">
+    <button class="mode-btn active" id="btnList" onclick="showList()">Markets</button>
+    <button class="mode-btn" id="btnPanel" onclick="showPanel()">Panel Chart</button>
+    <button class="mode-btn" id="btnJodi" onclick="showJodi()">Jodi Chart</button>
+  </div>
+</div>
+
+<!-- MARKET LIST VIEW -->
+<div id="listView" class="market-list"></div>
+
+<!-- CHART VIEW -->
+<div id="chartView" class="hide">
+  <div class="chart-header" id="chartHeader">SRIDEVI PANEL CHART – COMPLETE HISTORICAL RECORDS</div>
+  <div class="chart-tools">
+    <select id="mktSelect" onchange="renderChart()"></select>
+    <select id="rangeSelect" onchange="renderChart()">
+      <option value="30">30 Days</option>
+      <option value="60">60 Days</option>
+      <option value="90">90 Days</option>
+      <option value="ALL" selected>All Records</option>
+    </select>
+    <button onclick="showJodi()" id="toolJodi">Jodi Chart</button>
+    <button onclick="showPanel()" id="toolPanel">Panel Chart</button>
+  </div>
+  <div class="table-wrap">
+    <table id="chartTable"></table>
+  </div>
+</div>
+
+<!-- BOTTOM LIVE RESULT BAR -->
+<div class="live-footer">
+  <div class="live-left">
+    <span class="live-badge"><span class="live-dot"></span> LIVE RESULT</span>
+    <span class="live-mkt" id="liveMkt">—</span>
+    <span class="live-res" id="liveRes">—</span>
+  </div>
+  <div class="live-actions">
+    <button class="pink-btn" id="liveToggleBtn" onclick="toggleChartType()">Jodi Chart</button>
+    <button class="purple-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const RAW_URL = 'https://raw.githubusercontent.com/sachin-a23/Dpboss69/main/data.json';
+const CDN_URL = 'https://cdn.jsdelivr.net/gh/sachin-a23/Dpboss69@main/data.json';
+const FALLBACK_URL = 'https://raw.githubusercontent.com/sachin-a23/A23site/main/data.json';
+
+let allRecords = [];
+let markets = [];
+let selectedMarket = 'SRIDEVI';
+let chartType = 'PANEL'; // PANEL | JODI
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._tm); t._tm = setTimeout(()=>t.classList.remove('show'), 2000);
+}
+
+function parseDate(str){
+  if(!str) return new Date();
+  const s = String(str).trim();
+  const p = s.split(/[-/]/).map(Number);
+  if(p.length>=3) return new Date(p[2], p[1]-1, p[0]);
+  return new Date(s);
+}
+function fmtDMY(d){
+  return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+}
+function sumMod10(p){
+  const clean = String(p||'').replace(/\D/g,'');
+  if(!clean) return 0;
+  let s=0; for(let i=0;i<clean.length;i++) s += (+clean[i]);
+  return s % 10;
+}
+function parseResult(res){
+  const parts = String(res||'').trim().split(/[-,\s]+/).filter(Boolean);
+  let op='000', jd='00', cp='000';
+  if(parts.length>=3){
+    op = parts[0].replace(/\D/g,'').padStart(3,'0').slice(-3);
+    jd = parts[1].replace(/\D/g,'').padStart(2,'0').slice(-2);
+    cp = parts[2].replace(/\D/g,'').padStart(3,'0').slice(-3);
+  }
+  return { op, jd, cp };
+}
+
+async function loadData(){
+  const urls = [RAW_URL, CDN_URL, FALLBACK_URL];
+  for(const u of urls){
+    try{
+      const res = await fetch(u + '?t=' + Date.now(), {cache:'no-store'});
+      if(!res.ok) continue;
+      const json = await res.json();
+      const arr = Array.isArray(json.records) ? json.records : (json.data || []);
+      if(!arr.length) continue;
+
+      allRecords = arr.map(r=>{
+        const mkt = String(r.marketName || r.market || 'SRIDEVI').trim().toUpperCase();
+        const date = parseDate(r.date);
+        const isHoliday = !!r.isHoliday || /HOLIDAY|\*{3}/i.test(String(r.result||''));
+        const { op, jd, cp } = parseResult(r.result);
+        const os = sumMod10(op), cs = sumMod10(cp);
+        return {
+          market: mkt, date, dateStr: r.date, isHoliday,
+          openPanel: op, jodi: jd, closePanel: cp,
+          os, cs
+        };
+      }).filter(r=>!isNaN(r.date));
+
+      markets = [...new Set(allRecords.map(r=>r.market))].sort();
+
+      // Read URL query params (?market=SRIDEVI&type=PANEL)
+      const q = new URLSearchParams(location.search);
+      const qMkt = (q.get('market') || '').toUpperCase();
+      const qType = (q.get('type') || '').toUpperCase();
+
+      if(qMkt && markets.includes(qMkt)) selectedMarket = qMkt;
+      else if(markets.includes('SRIDEVI')) selectedMarket = 'SRIDEVI';
+      else selectedMarket = markets[0] || '';
+
+      renderMarketList();
+      renderBottomBar();
+
+      if(qType === 'PANEL' || qType === 'JODI'){
+        chartType = qType;
+        openChartView();
+      } else if(q.get('view') === 'chart'){
+        openChartView();
+      } else {
+        // Default: if market param given, show list; else list
+        showList();
+      }
+      return;
+    }catch(e){}
+  }
+  document.getElementById('listView').innerHTML = '<div style="padding:20px;text-align:center;font-weight:800">Data fetch failed. Check internet.</div>';
+}
+
+function getSelectedRecords(){
+  return allRecords.filter(r=>r.market === selectedMarket).sort((a,b)=>a.date - b.date);
+}
+
+function getLatestValid(){
+  const list = getSelectedRecords().filter(r=>!r.isHoliday);
+  return list[list.length-1] || null;
+}
+
+/* ============ MARKET LIST (Screenshot 2 style) ============ */
+function renderMarketList(){
+  const box = document.getElementById('listView');
+  const defaultTimes = {
+    'KALYAN MORNING':'11:59 AM  12:59 PM',
+    'MILAN MORNING':'10:30 AM  11:30 AM',
+    'SRIDEVI':'11:35 AM  12:35 PM',
+    'MAIN BAZAR MORNING':'11:15 AM  12:15 PM',
+    'MADHURI':'11:45 AM  12:45 PM',
+    'SRIDEVI MORNING':'10:10 AM  11:10 AM',
+    'MAHARANI':'12:15 PM  02:15 PM',
+    'KARNATAKA DAY':'10:00 AM  11:00 AM',
+    'JIO MORNING':'11:10 AM  12:10 PM',
+    'TIME BAZAR MORNING':'11:10 AM  12:10 PM',
+    'MAIN SRIDEVI DAY':'01:05 PM  02:05 PM',
+    'TIME BAZAR':'01:00 PM  02:00 PM',
+    'MADHUR DAY':'01:25 PM  02:25 PM',
+    'MILAN DAY':'03:00 PM  05:00 PM',
+    'RAJDHANI DAY':'03:15 PM  05:15 PM',
+    'KALYAN':'03:45 PM  05:45 PM'
+  };
+
+  box.innerHTML = markets.map(mkt=>{
+    const latest = allRecords.filter(r=>r.market===mkt && !r.isHoliday).sort((a,b)=>a.date-b.date).slice(-1)[0];
+    const resStr = latest ? `${latest.openPanel}-${latest.jodi}-${latest.closePanel}` : '***-**-***';
+    const timeStr = defaultTimes[mkt] || 'OPEN / CLOSE';
+    const yellow = mkt.includes('KALYAN MORNING') || mkt.includes('KARNATAKA');
+    return `
+      <div class="mkt-row ${yellow?'highlight':''}">
+        <button class="side-btn" onclick="openMarketChart('${mkt}','JODI')">Jodi</button>
+        <div class="mkt-center">
+          <div class="mkt-name ${yellow?'':'purple'}">${mkt}</div>
+          <div class="mkt-result">${resStr}</div>
+          <div class="mkt-time">${timeStr}</div>
+        </div>
+        <button class="side-btn" onclick="openMarketChart('${mkt}','PANEL')">Panel</button>
+      </div>
+    `;
+  }).join('');
+}
+
+window.openMarketChart = function(mkt, type){
+  selectedMarket = mkt;
+  chartType = type;
+  const sel = document.getElementById('mktSelect');
+  if(sel) sel.value = mkt;
+  renderBottomBar();
+  openChartView();
+};
+
+/* ============ VIEW SWITCHING ============ */
+window.showList = function(){
+  document.getElementById('listView').classList.remove('hide');
+  document.getElementById('chartView').classList.add('hide');
+  document.getElementById('btnList').classList.add('active');
+  document.getElementById('btnPanel').classList.remove('active');
+  document.getElementById('btnJodi').classList.remove('active');
+  renderMarketList();
+};
+
+window.showPanel = function(){
+  chartType = 'PANEL';
+  openChartView();
+};
+window.showJodi = function(){
+  chartType = 'JODI';
+  openChartView();
+};
+window.toggleChartType = function(){
+  if(document.getElementById('chartView').classList.contains('hide')){
+    chartType = (chartType === 'PANEL') ? 'JODI' : 'PANEL';
+    openChartView();
+  } else {
+    chartType = (chartType === 'PANEL') ? 'JODI' : 'PANEL';
+    renderChart();
+  }
+};
+
+function openChartView(){
+  document.getElementById('listView').classList.add('hide');
+  document.getElementById('chartView').classList.remove('hide');
+
+  document.getElementById('btnList').classList.remove('active');
+  document.getElementById('btnPanel').classList.toggle('active', chartType==='PANEL');
+  document.getElementById('btnJodi').classList.toggle('active', chartType==='JODI');
+
+  const sel = document.getElementById('mktSelect');
+  sel.innerHTML = markets.map(m=>`<option value="${m}" ${m===selectedMarket?'selected':''}>${m}</option>`).join('');
+
+  document.getElementById('liveToggleBtn').textContent = (chartType==='PANEL') ? 'Jodi Chart' : 'Panel Chart';
+  renderBottomBar();
+  renderChart();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ============ WEEKLY MON-SUN PANEL/JODI CHART ============ */
+function renderChart(){
+  selectedMarket = document.getElementById('mktSelect').value || selectedMarket;
+  const range = document.getElementById('rangeSelect').value;
+  let recs = getSelectedRecords();
+  const valid = recs.filter(r=>!r.isHoliday);
+
+  if(range !== 'ALL' && valid.length){
+    const lastDate = valid[valid.length-1].date;
+    const cut = new Date(lastDate);
+    cut.setDate(cut.getDate() - (+range));
+    recs = recs.filter(r=>r.date >= cut);
+  }
+
+  const label = (chartType === 'PANEL') ? 'PANEL CHART' : 'JODI CHART';
+  document.getElementById('chartHeader').textContent =
+    `${selectedMarket} ${label} – COMPLETE HISTORICAL RECORDS`;
+
+  // Build weekly Mon-Sun map
+  const weekMap = {};
+  recs.forEach(r=>{
+    const d = new Date(r.date);
+    const dow = d.getDay(); // 0=Sun..6=Sat
+    const diffToMon = (dow === 0 ? -6 : 1 - dow);
+    const mon = new Date(d);
+    mon.setDate(mon.getDate() + diffToMon);
+    const key = fmtDMY(mon);
+    if(!weekMap[key]) weekMap[key] = { start: new Date(mon), days: Array(7).fill(null) };
+    const col = (dow === 0 ? 6 : dow - 1); // Mon=0..Sun=6
+    weekMap[key].days[col] = r;
+  });
+
+  const weeks = Object.values(weekMap).sort((a,b)=> b.start - a.start);
+
+  // Hot / Repeat Jodi frequency
+  const jFreq = {};
+  recs.forEach(r=>{ if(!r.isHoliday) jFreq[r.jodi] = (jFreq[r.jodi]||0)+1; });
+
+  let html = `<thead><tr>
+    <th>Date</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th>
+  </tr></thead><tbody>`;
+
+  weeks.forEach(w=>{
+    const end = new Date(w.start); end.setDate(end.getDate()+6);
+    html += `<tr><td class="date-col">${fmtDMY(w.start)}<br>to<br>${fmtDMY(end)}</td>`;
+    w.days.forEach(d=>{
+      if(!d){
+        html += `<td class="holiday-cell">—</td>`;
+        return;
+      }
+      if(d.isHoliday){
+        html += `<td class="holiday-cell">H</td>`;
+        return;
+      }
+      const hot = (jFreq[d.jodi] || 0) >= 2;
+      if(chartType === 'JODI'){
+        html += `<td>
+          <div class="cell-open">${d.os}</div>
+          <div class="cell-jodi ${hot?'hot':''}">${d.jodi}</div>
+          <div class="cell-close">${d.cs}</div>
+        </td>`;
+      } else {
+        html += `<td>
+          <div class="cell-open">${d.os}</div>
+          <div class="cell-panel">${d.openPanel}</div>
+          <div class="cell-jodi ${hot?'hot':''}">${d.jodi}</div>
+          <div class="cell-panel">${d.closePanel}</div>
+          <div class="cell-close">${d.cs}</div>
+        </td>`;
+      }
+    });
+    html += `</tr>`;
+  });
+  html += `</tbody>`;
+  document.getElementById('chartTable').innerHTML = html;
+}
+
+/* ============ BOTTOM LIVE RESULT BAR ============ */
+function renderBottomBar(){
+  const latest = getLatestValid();
+  document.getElementById('liveMkt').textContent = selectedMarket;
+  document.getElementById('liveRes').textContent =
+    latest ? `${latest.openPanel}-${latest.jodi}-${latest.closePanel}` : '***-**-***';
+  document.getElementById('liveToggleBtn').textContent =
+    (chartType === 'PANEL') ? 'Jodi Chart' : 'Panel Chart';
+}
+
+// Boot
+loadData();
+</script>
+</body>
+</html>
