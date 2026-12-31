@@ -1,7 +1,8 @@
 {
-  "market": "MAIN_BAZAR",
-  "last_updated": "12/30/2026, 8:34:06 AM",
-  "total_records": 3,
+  "marketName": "MAIN BAZAR",
+  "marketSlug": "MAIN_BAZAR",
+  "last_updated": "2026-12-31T05:00:36Z",
+  "total_records": 4,
   "records": [
     {
       "date": "30-11-2026",
@@ -17,6 +18,15 @@
       "date": "02-12-2026",
       "result": "340 - 73 - 256",
       "isHoliday": false
+    },
+    {
+      "date": "30-12-2026",
+      "openPanel": "456",
+      "jodi": "52",
+      "closePanel": "679",
+      "result": "456 - 52 - 679",
+      "isHoliday": false,
+      "valid": true
     }
   ]
 }

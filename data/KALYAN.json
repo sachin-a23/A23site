@@ -1,7 +1,8 @@
 {
-  "market": "KALYAN",
-  "last_updated": "12/30/2026, 8:34:06 AM",
-  "total_records": 344,
+  "marketName": "KALYAN",
+  "marketSlug": "KALYAN",
+  "last_updated": "2026-12-31T05:00:33Z",
+  "total_records": 345,
   "records": [
     {
       "date": "20-01-2026",
@@ -1722,6 +1723,15 @@
       "date": "29-12-2026",
       "result": "679 - 23 - 157",
       "isHoliday": false
+    },
+    {
+      "date": "30-12-2026",
+      "openPanel": "678",
+      "jodi": "11",
+      "closePanel": "245",
+      "result": "678 - 11 - 245",
+      "isHoliday": false,
+      "valid": true
     }
   ]
 }

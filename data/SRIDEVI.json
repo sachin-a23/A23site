@@ -1,7 +1,8 @@
 {
-  "market": "SRIDEVI",
-  "last_updated": "12/30/2026, 8:34:06 AM",
-  "total_records": 344,
+  "marketName": "SRIDEVI",
+  "marketSlug": "SRIDEVI",
+  "last_updated": "2026-12-31T05:00:30Z",
+  "total_records": 345,
   "records": [
     {
       "date": "05-03-2025",
@@ -1722,6 +1723,15 @@
       "date": "29-12-2026",
       "result": "700 - 77 - 278",
       "isHoliday": false
+    },
+    {
+      "date": "30-12-2026",
+      "openPanel": "160",
+      "jodi": "74",
+      "closePanel": "680",
+      "result": "160 - 74 - 680",
+      "isHoliday": false,
+      "valid": true
     }
   ]
 }

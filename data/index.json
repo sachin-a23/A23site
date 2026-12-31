@@ -1,66 +1,104 @@
 {
-  "version": "2.0",
-  "last_updated": "12/30/2026, 8:34:06 AM",
+  "last_updated": "2026-12-31T05:00:36Z",
+  "total_markets": 14,
   "markets": [
     {
-      "name": "KALYAN",
-      "file": "KALYAN.json",
-      "count": 344
+      "marketName": "KALYAN",
+      "slug": "KALYAN",
+      "file": "data\/KALYAN.json",
+      "count": 345,
+      "last_updated": "2026-12-31T05:00:36Z"
     },
     {
-      "name": "KALYAN_NIGHT",
-      "file": "KALYAN_NIGHT.json",
-      "count": 3
+      "marketName": "KALYAN NIGHT",
+      "slug": "KALYAN_NIGHT",
+      "file": "data\/KALYAN_NIGHT.json",
+      "count": 4,
+      "last_updated": "2026-12-31T05:00:36Z"
     },
     {
-      "name": "MADHUR_DAY",
-      "file": "MADHUR_DAY.json",
-      "count": 89
+      "marketName": "MADHUR DAY",
+      "slug": "MADHUR_DAY",
+      "file": "data\/MADHUR_DAY.json",
+      "count": 90,
+      "last_updated": "2026-12-31T05:00:36Z"
     },
     {
-      "name": "MADHUR_NIGHT",
-      "file": "MADHUR_NIGHT.json",
-      "count": 3
+      "marketName": "MADHUR NIGHT",
+      "slug": "MADHUR_NIGHT",
+      "file": "data\/MADHUR_NIGHT.json",
+      "count": 4,
+      "last_updated": "2026-12-31T05:00:36Z"
     },
     {
-      "name": "MAIN_BAZAR",
-      "file": "MAIN_BAZAR.json",
-      "count": 3
+      "marketName": "MAIN BAZAR",
+      "slug": "MAIN_BAZAR",
+      "file": "data\/MAIN_BAZAR.json",
+      "count": 4,
+      "last_updated": "2026-12-31T05:00:36Z"
     },
     {
-      "name": "MILAN_DAY",
-      "file": "MILAN_DAY.json",
-      "count": 343
+      "marketName": "MILAN DAY",
+      "slug": "MILAN_DAY",
+      "file": "data\/MILAN_DAY.json",
+      "count": 344,
+      "last_updated": "2026-12-31T05:00:36Z"
     },
     {
-      "name": "MILAN_NIGHT",
-      "file": "MILAN_NIGHT.json",
-      "count": 3
+      "marketName": "MILAN NIGHT",
+      "slug": "MILAN_NIGHT",
+      "file": "data\/MILAN_NIGHT.json",
+      "count": 4,
+      "last_updated": "2026-12-31T05:00:36Z"
     },
     {
-      "name": "RAJDHANI_DAY",
-      "file": "RAJDHANI_DAY.json",
-      "count": 77
+      "marketName": "RAJDHANI DAY",
+      "slug": "RAJDHANI_DAY",
+      "file": "data\/RAJDHANI_DAY.json",
+      "count": 78,
+      "last_updated": "2026-12-31T05:00:36Z"
     },
     {
-      "name": "RAJDHANI_NIGHT",
-      "file": "RAJDHANI_NIGHT.json",
-      "count": 3
+      "marketName": "RAJDHANI NIGHT",
+      "slug": "RAJDHANI_NIGHT",
+      "file": "data\/RAJDHANI_NIGHT.json",
+      "count": 4,
+      "last_updated": "2026-12-31T05:00:36Z"
     },
     {
-      "name": "SRIDEVI",
-      "file": "SRIDEVI.json",
-      "count": 344
+      "marketName": "SRIDEVI",
+      "slug": "SRIDEVI",
+      "file": "data\/SRIDEVI.json",
+      "count": 345,
+      "last_updated": "2026-12-31T05:00:36Z"
     },
     {
-      "name": "SRIDEVI_NIGHT",
-      "file": "SRIDEVI_NIGHT.json",
-      "count": 3
+      "marketName": "SRIDEVI NIGHT",
+      "slug": "SRIDEVI_NIGHT",
+      "file": "data\/SRIDEVI_NIGHT.json",
+      "count": 4,
+      "last_updated": "2026-12-31T05:00:36Z"
     },
     {
-      "name": "TIME_BAZAR",
-      "file": "TIME_BAZAR.json",
-      "count": 344
+      "marketName": "SUPREME DAY",
+      "slug": "SUPREME_DAY",
+      "file": "data\/SUPREME_DAY.json",
+      "count": 1,
+      "last_updated": "2026-12-31T05:00:36Z"
+    },
+    {
+      "marketName": "SUPREME NIGHT",
+      "slug": "SUPREME_NIGHT",
+      "file": "data\/SUPREME_NIGHT.json",
+      "count": 1,
+      "last_updated": "2026-12-31T05:00:36Z"
+    },
+    {
+      "marketName": "TIME BAZAR",
+      "slug": "TIME_BAZAR",
+      "file": "data\/TIME_BAZAR.json",
+      "count": 345,
+      "last_updated": "2026-12-31T05:00:36Z"
     }
   ]
 }

@@ -1,7 +1,8 @@
 {
-  "market": "RAJDHANI_DAY",
-  "last_updated": "12/30/2026, 8:34:06 AM",
-  "total_records": 77,
+  "marketName": "RAJDHANI DAY",
+  "marketSlug": "RAJDHANI_DAY",
+  "last_updated": "2026-12-31T05:00:32Z",
+  "total_records": 78,
   "records": [
     {
       "date": "05-10-2026",
@@ -387,6 +388,15 @@
       "date": "29-12-2026",
       "result": "279 - 88 - 459",
       "isHoliday": false
+    },
+    {
+      "date": "30-12-2026",
+      "openPanel": "389",
+      "jodi": "01",
+      "closePanel": "290",
+      "result": "389 - 01 - 290",
+      "isHoliday": false,
+      "valid": true
     }
   ]
 }

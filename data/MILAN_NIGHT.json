@@ -1,7 +1,8 @@
 {
-  "market": "MILAN_NIGHT",
-  "last_updated": "12/30/2026, 8:34:06 AM",
-  "total_records": 3,
+  "marketName": "MILAN NIGHT",
+  "marketSlug": "MILAN_NIGHT",
+  "last_updated": "2026-12-31T05:00:35Z",
+  "total_records": 4,
   "records": [
     {
       "date": "30-11-2026",
@@ -17,6 +18,15 @@
       "date": "02-12-2026",
       "result": "570 - 23 - 580",
       "isHoliday": false
+    },
+    {
+      "date": "30-12-2026",
+      "openPanel": "480",
+      "jodi": "29",
+      "closePanel": "469",
+      "result": "480 - 29 - 469",
+      "isHoliday": false,
+      "valid": true
     }
   ]
 }

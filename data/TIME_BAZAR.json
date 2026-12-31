@@ -1,7 +1,8 @@
 {
-  "market": "TIME_BAZAR",
-  "last_updated": "12/30/2026, 8:34:06 AM",
-  "total_records": 344,
+  "marketName": "TIME BAZAR",
+  "marketSlug": "TIME_BAZAR",
+  "last_updated": "2026-12-31T05:00:31Z",
+  "total_records": 345,
   "records": [
     {
       "date": "20-01-2026",
@@ -1722,6 +1723,15 @@
       "date": "29-12-2026",
       "result": "115 - 75 - 366",
       "isHoliday": false
+    },
+    {
+      "date": "30-12-2026",
+      "openPanel": "880",
+      "jodi": "64",
+      "closePanel": "680",
+      "result": "880 - 64 - 680",
+      "isHoliday": false,
+      "valid": true
     }
   ]
 }

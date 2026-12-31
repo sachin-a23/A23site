@@ -1,7 +1,8 @@
 {
-  "market": "MILAN_DAY",
-  "last_updated": "12/30/2026, 8:34:06 AM",
-  "total_records": 343,
+  "marketName": "MILAN DAY",
+  "marketSlug": "MILAN_DAY",
+  "last_updated": "2026-12-31T05:00:32Z",
+  "total_records": 344,
   "records": [
     {
       "date": "20-01-2026",
@@ -1717,6 +1718,15 @@
       "date": "29-12-2026",
       "result": "577 - 94 - 338",
       "isHoliday": false
+    },
+    {
+      "date": "30-12-2026",
+      "openPanel": "247",
+      "jodi": "35",
+      "closePanel": "366",
+      "result": "247 - 35 - 366",
+      "isHoliday": false,
+      "valid": true
     }
   ]
 }
