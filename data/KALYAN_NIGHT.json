@@ -1,7 +1,8 @@
 {
-  "market": "KALYAN_NIGHT",
-  "last_updated": "01-01-2027",
-  "total_records": 2557,
+  "marketName": "KALYAN NIGHT",
+  "marketSlug": "KALYAN_NIGHT",
+  "last_updated": "2027-01-02T06:32:57Z",
+  "total_records": 2558,
   "records": [
     {
       "date": "01-01-2020",
@@ -12787,7 +12788,15 @@
       "date": "31-12-2026",
       "result": "*** - ** - ***",
       "isHoliday": true
+    },
+    {
+      "date": "01-01-2027",
+      "openPanel": "257",
+      "jodi": "42",
+      "closePanel": "147",
+      "result": "257 - 42 - 147",
+      "isHoliday": false,
+      "valid": true
     }
-  ],
-  "holidays": 837
+  ]
 }

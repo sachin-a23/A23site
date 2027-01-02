@@ -1,7 +1,8 @@
 {
-  "market": "MADHUR_DAY",
-  "last_updated": "01-01-2027",
-  "total_records": 2557,
+  "marketName": "MADHUR DAY",
+  "marketSlug": "MADHUR_DAY",
+  "last_updated": "2027-01-02T06:32:45Z",
+  "total_records": 2558,
   "records": [
     {
       "date": "01-01-2020",
@@ -12787,7 +12788,15 @@
       "date": "31-12-2026",
       "result": "560 - 12 - 345",
       "isHoliday": false
+    },
+    {
+      "date": "01-01-2027",
+      "openPanel": "147",
+      "jodi": "25",
+      "closePanel": "258",
+      "result": "147 - 25 - 258",
+      "isHoliday": false,
+      "valid": true
     }
-  ],
-  "holidays": 2097
+  ]
 }

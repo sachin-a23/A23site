@@ -1,7 +1,8 @@
 {
-  "market": "RAJDHANI_NIGHT",
-  "last_updated": "01-01-2027",
-  "total_records": 2557,
+  "marketName": "RAJDHANI NIGHT",
+  "marketSlug": "RAJDHANI_NIGHT",
+  "last_updated": "2027-01-02T06:32:56Z",
+  "total_records": 2558,
   "records": [
     {
       "date": "01-01-2020",
@@ -12787,7 +12788,15 @@
       "date": "31-12-2026",
       "result": "*** - ** - ***",
       "isHoliday": true
+    },
+    {
+      "date": "01-01-2027",
+      "openPanel": "120",
+      "jodi": "30",
+      "closePanel": "145",
+      "result": "120 - 30 - 145",
+      "isHoliday": false,
+      "valid": true
     }
-  ],
-  "holidays": 788
+  ]
 }

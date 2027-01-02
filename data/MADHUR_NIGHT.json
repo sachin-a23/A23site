@@ -1,7 +1,8 @@
 {
-  "market": "MADHUR_NIGHT",
-  "last_updated": "01-01-2027",
-  "total_records": 2557,
+  "marketName": "MADHUR NIGHT",
+  "marketSlug": "MADHUR_NIGHT",
+  "last_updated": "2027-01-02T06:32:52Z",
+  "total_records": 2558,
   "records": [
     {
       "date": "01-01-2020",
@@ -12787,7 +12788,15 @@
       "date": "31-12-2026",
       "result": "*** - ** - ***",
       "isHoliday": true
+    },
+    {
+      "date": "01-01-2027",
+      "openPanel": "223",
+      "jodi": "76",
+      "closePanel": "448",
+      "result": "223 - 76 - 448",
+      "isHoliday": false,
+      "valid": true
     }
-  ],
-  "holidays": 464
+  ]
 }
